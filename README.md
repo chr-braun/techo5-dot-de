@@ -280,6 +280,9 @@ Echo Dot 2. Gen. dazugekommen ist (Stand 29.11.2026). Vollständig und verbindli
 - **Fehlerbehebungen:** bestätigtes Gerät antwortet nicht mehr doppelt (#802), Sendspin-Aussetzer (#801),
   Nicht-Admin-Token wird nicht mehr gesperrt (#796), Echo Wall Clock bekommt die Zeit (#793),
   Ansagen enden in lauter Umgebung (#787).
+- **Weitere Änderungen am selben Tag:** Beim Dot 2 und Dot 3 zählt jeder Start als ein Versuch (der
+  Zähler geht nach etwa anderthalb Minuten Laufzeit zurück auf null); die Hinweise zur Rettung des
+  Dot 3 stehen in Abschnitt 8.
 
 ### v1.0.82 (27.11.2026)
 
@@ -525,6 +528,15 @@ Assistant zeigen danach „unavailable" – diese Entitäten können dort gelös
   Bootloader-Images herumprobieren**, so werden Echos endgültig unbrauchbar.
 - **Danach:** Der Dot fällt auf den vorherigen Slot und dann in eine Rettungsumgebung mit
   USB-Seriell-Konsole zurück, wenn ein Start nicht „healthy" wird.
+- **Dot 3 landet in der Alexa-Einrichtung von Fire OS (orangefarbener Ring):** Er hat die
+  Bootloader-Nachricht verloren, die ihn nach `swdl` schickt. Ohne Root-adb führt der Weg zurück über
+  die Fastboot-Route des Unlock-Kits (techo5-dot#69): mit angelöteten USB-Leitungen erscheint der Dot
+  als Fastboot-Gerät (`0bb4:0c01`), `fastboot-step.sh` des Kits setzt TWRP wieder in `swdl` ein und
+  startet es, danach `python3 tools/install-dot.py --dry-run` und `python3 tools/install-dot.py`. Die
+  Sicherungen der Erstinstallation bleiben erhalten, der Installer behält die Home-Assistant-Identität,
+  den Schlüssel, die Wake-Word-Modelle und das WLAN. Fehlgeschlagene Updates oder Starts führen laut
+  Upstream auf den anderen Slot oder in die Rettungsumgebung, nie nach Fire OS. (Betrifft den Dot 3,
+  nicht den Dot 2.)
 - **Installer meldet Prüfsummenfehler:** Der Download wird einmal wiederholt. Passt die Byte-Zahl
   nicht zur Release-Seite, ist die Verbindung abgebrochen (weniger) oder Virenscanner/Proxy haben die
   Datei verändert (gleiche Zahl).
