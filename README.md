@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.82** (27.11.2026), TECHO5-Daemon **v1.6.55**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.83** (29.11.2026), TECHO5-Daemon **v1.6.55**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.82)](#7-neue-funktionen-v1073-bis-v1082)
+7. [Neue Funktionen (v1.0.73 bis v1.0.83)](#7-neue-funktionen-v1073-bis-v1083)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,30 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.82)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.83)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 28.11.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 29.11.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.83 (29.11.2026)
+
+[Release dot-v1.0.83](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.83):
+
+- **Hauswort übergeben:** Ein neuer Dot bekommt das Hauswort von einem Gerät, das schon im Haus ist.
+  Am neuen Dot auf der Einrichtungsseite **Join a house** wählen, am Hausgerät **Add to this house**,
+  dann am Dot die Aktionstaste drücken, solange der Ring pulsiert. Der Dot lauscht nur 3 Minuten.
+  Vorher prüfen, ob der Code auf beiden Seiten übereinstimmt (#786).
+- **Hauswort-Sensor:** zeigt in Home Assistant nur **Set** oder **Not set** (#785).
+- **Echo 2. Gen.:** *Microphone mixing → Beamformer* nutzt den Beamformer des Geräts, die Lautstärke
+  folgt den Kurven von Fire OS. Die oberen Stufen sind lauter: gespeicherte Lautstärke, Nacht- und
+  Weckerlautstärke ggf. neu prüfen (#797, #798).
+- **Fehlerbehebungen:** bestätigtes Gerät antwortet nicht mehr doppelt (#802), Sendspin-Aussetzer (#801),
+  Nicht-Admin-Token wird nicht mehr gesperrt (#796), Echo Wall Clock bekommt die Zeit (#793),
+  Ansagen enden in lauter Umgebung (#787).
 
 ### v1.0.82 (27.11.2026)
 
