@@ -284,6 +284,12 @@ Echo Dot 2. Gen. dazugekommen ist (Stand 29.11.2026). Vollständig und verbindli
   Zähler geht nach etwa anderthalb Minuten Laufzeit zurück auf null); die Hinweise zur Rettung des
   Dot 3 stehen in Abschnitt 8.
 
+> **Offen (30.11.2026):** Music Assistant 2.10 benennt seinen Player nach dem Home-Assistant-Gerätenamen,
+> sobald jemand das Gerät in HA umbenennt. Resume nach Pause, `MusicAssistantPlayer` und der
+> Leerwarteschlangen-Check fanden dann nichts mehr ([#672](https://github.com/HuskerMinion/techo5/issues/672)).
+> [PR #827](https://github.com/HuskerMinion/techo5/pull/827) behebt das, indem beide Namen abgeglichen
+> werden (eigener Name zuerst, HA-Gerätename als Fallback). Noch nicht in einem Release.
+
 ### v1.0.82 (27.11.2026)
 
 [Release dot-v1.0.82](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.82) und
@@ -546,6 +552,10 @@ Assistant zeigen danach „unavailable" – diese Entitäten können dort gelös
 - **Add-on-Karte ist leer:** Für die Dots ist noch nichts im Katalog – kein Fehler (Kapitel 7,
   v1.0.80).
 - **Dot steht doppelt in Music Assistant:** den alten Player löschen (Kapitel 7, v1.0.76/v1.0.80).
+- **Music Assistant findet den Dot nach einer Umbenennung in HA nicht mehr (Resume nach Pause
+  bleibt stumm):** Music Assistant 2.10 benennt seinen Player nach dem HA-Gerätenamen um. Workaround:
+  dem Dot ein Music-Assistant-Token geben (dann läuft die Suche über die MAC statt den Namen).
+  Fix in [PR #827](https://github.com/HuskerMinion/techo5/pull/827), noch nicht im Release.
 - **Fehler melden:** In den GitHub-Issues des Projekts, mit Gerät, Schritt und Ausgabe.
 
 ## 9. Quellen und Dank
