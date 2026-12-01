@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.83** (29.11.2026), TECHO5-Daemon **v1.6.56**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.85** (01.12.2026), TECHO5-Daemon **v1.6.58**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.83)](#7-neue-funktionen-v1073-bis-v1083)
+7. [Neue Funktionen (v1.0.73 bis v1.0.85)](#7-neue-funktionen-v1073-bis-v1085)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,70 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.83)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.85)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 29.11.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 01.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.85 (01.12.2026)
+
+[Release dot-v1.0.85](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.85) und
+[Daemon v1.6.58](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.58):
+
+- **Lautstärke-Regler in Home Assistant:** ein Hauptregler **Volume** (`0`–`30`) auf der Steuerungskarte
+  des Geräts.
+- **DLNA-Quelle benennen:** Ein DLNA-Sender kann sich mit `techo5:source` selbst benennen. Der Name
+  erscheint im Sensor `now_playing_source` in Home Assistant.
+- **Sprache und Brücken:** LLM-Werkzeugaufrufe und Assistenten-Nachrichten behalten `extra_content` über
+  mehrere Runden (#828). Brücken zu anderen Satelliten-Systemen (`calls=0`, z. B. `t5ks-bridge`) nehmen an
+  „Nächstes Gerät" teil, tauchen aber nicht bei Anrufen, Ansagen oder Freigaben auf.
+- **Wake Word „Terminator":** Das mitgelieferte Wort wird bei Neuinstallationen nicht mehr ausgeliefert.
+  Wer es schon nutzt, behält es; über `custom_wake_words` in Home Assistant lässt es sich weiter
+  bereitstellen.
+- **Add-ons:** Die Update-Karte in Home Assistant sagt jetzt im Titel, wenn ein Update über die
+  Einrichtungsseite installiert werden muss, hier nicht installiert werden kann oder zurückgerollt wurde.
+  Die Entitäten eines Add-ons werden nach einem Update sofort neu an Home Assistant gemeldet.
+- **Fehlerbehebungen und Härtung:** `/etc/mdev.conf` behält `/dev/null`, `/dev/urandom`, `/dev/ptmx` und
+  gemeinsame Gerätedateien auf `0666`, auch wenn `mdev -s` läuft (techo5-dot#74). Der Slot-Speicher
+  (`/store/techo5`), `/` und die Installer-Dateien gehören über Starts und Updates hinweg root, damit
+  Dienste und Add-ons ohne Root-Rechte dort nichts lesen oder schreiben können (techo5-dot#75).
+  Außerdem aktualisierte Alpine-v3.24-Paketstände.
+
+### v1.0.84 (30.11.2026)
+
+[Release dot-v1.0.84](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.84) und
+[Daemon v1.6.57](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.57):
+
+- **Hotel- und Gäste-WLAN mit Anmeldeseite:** Verlangt das Netz eine Anmeldung auf einer Webseite, sagt
+  der Dot das. Hält man die Aktionstaste, öffnet er ein kurzlebiges eigenes WLAN und liest dessen Namen
+  und ein neues Passwort **nur über den eigenen Lautsprecher** vor. Mit dem Handy verbinden und auf der
+  Seite anmelden, die sich öffnet. Es kommt genau ein Handy durch, nur zur Anmeldeseite und ins Internet.
+  Das WLAN endet, sobald der Dot online ist, spätestens nach 10 Minuten. Beim Echo Dot 2. Gen. braucht
+  das den Kernel dieses Releases, der mit dem Update kommt.
+- **Echo (2. Gen.), Klang:** Der Lautsprecher spielt seine Abstimmung wie die Original-Firmware, mit
+  Mehrband-Kompressor und Limitern (#803, #804).
+- **Fehl-Aufwachen beim Echo Dot 2. Gen. und Echo 2. Gen.:** Hinkt die Aufwach-Schleife hinterher, was
+  openWakeWord-Wörter wie `computer` auslösen können, werden Erkennungen 1,5 s zurückgehalten. Ein Wort
+  zählt nur noch in Audio ohne Lücke (techo5-dot#72).
+- **Mikrofon-Pegelung für Home Assistant 2026.6 und neuer:** Ein Satz geht sowohl unbearbeitet als auch
+  gepegelt an Home Assistant. Das hilft der Spracherkennung, wenn man quer durch den Raum spricht (#817).
+- **Medien:** Überspringen aus Home Assistant (#812). Der Music-Assistant-Player wird wieder gefunden,
+  wenn das Gerät in Home Assistant umbenannt wurde (#672; #827 wird in den Release-Notizen genannt).
+- **Add-ons:** Add-ons können der Stimme folgen, die gesprochenen Wörter erhalten und Home-Assistant-
+  Entitäten lesen und schalten, jeweils mit eigener Zustimmung. Siehe `docs/addon-api.md` im Projekt.
+- **Fehlerbehebungen:**
+  - Nach dem Wechsel in ein anderes Netz gibt der Dot die alte Adresse zurück, bevor er eine neue
+    anfordert. Ein Router, der die alte Adresse verweigerte, lässt ihn nicht mehr eine Stunde ohne
+    Adresse.
+  - Dots, Echo 2. Gen. und Echo Input starten weiter TECHO5, wenn ein Reset den Start abgebrochen hat,
+    statt auf die Alexa-Einrichtung von Fire OS zurückzufallen (techo5-dot#57, #37, #69).
+  - Der Echo Dot 5. Gen. startet standardmäßig TECHO5, Fire OS mit gehaltener Lauter-Taste
+    (techo5-dot#61).
+  - Eine gehaltene Lautstärketaste bleibt am Ende des Bereichs still, statt zu klingeln.
 
 ### v1.0.83 (29.11.2026)
 
@@ -284,11 +340,8 @@ Echo Dot 2. Gen. dazugekommen ist (Stand 29.11.2026). Vollständig und verbindli
   Zähler geht nach etwa anderthalb Minuten Laufzeit zurück auf null); die Hinweise zur Rettung des
   Dot 3 stehen in Abschnitt 8.
 
-> **Offen (30.11.2026):** Music Assistant 2.10 benennt seinen Player nach dem Home-Assistant-Gerätenamen,
-> sobald jemand das Gerät in HA umbenennt. Resume nach Pause, `MusicAssistantPlayer` und der
-> Leerwarteschlangen-Check fanden dann nichts mehr ([#672](https://github.com/HuskerMinion/techo5/issues/672)).
-> [PR #827](https://github.com/HuskerMinion/techo5/pull/827) behebt das, indem beide Namen abgeglichen
-> werden (eigener Name zuerst, HA-Gerätename als Fallback). Noch nicht in einem Release.
+> **Nachtrag (01.12.2026):** Das Music-Assistant-Problem nach einer Umbenennung in Home Assistant
+> ([#672](https://github.com/HuskerMinion/techo5/issues/672)) ist seit v1.0.84 behoben, siehe unten.
 
 ### v1.0.82 (27.11.2026)
 
@@ -555,7 +608,7 @@ Assistant zeigen danach „unavailable" – diese Entitäten können dort gelös
 - **Music Assistant findet den Dot nach einer Umbenennung in HA nicht mehr (Resume nach Pause
   bleibt stumm):** Music Assistant 2.10 benennt seinen Player nach dem HA-Gerätenamen um. Workaround:
   dem Dot ein Music-Assistant-Token geben (dann läuft die Suche über die MAC statt den Namen).
-  Fix in [PR #827](https://github.com/HuskerMinion/techo5/pull/827), noch nicht im Release.
+  Behoben seit v1.0.84 (Kapitel 7); auf älteren Ständen gilt der Workaround.
 - **Fehler melden:** In den GitHub-Issues des Projekts, mit Gerät, Schritt und Ausgabe.
 
 ## 9. Quellen und Dank
