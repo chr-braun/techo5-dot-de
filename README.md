@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.85** (01.12.2026), TECHO5-Daemon **v1.6.58**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.87** (02.12.2026), TECHO5-Daemon **v1.6.60**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.85)](#7-neue-funktionen-v1073-bis-v1085)
+7. [Neue Funktionen (v1.0.73 bis v1.0.87)](#7-neue-funktionen-v1073-bis-v1087)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,52 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.85)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.87)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 01.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 02.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.87 (02.12.2026)
+[Release dot-v1.0.87](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.87) und
+[Daemon v1.6.60](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.60):
+- **Partition-Sicherung per SSH (`tools/backup-dot.py`):** Das neue Skript sichert verifizierte
+  Partitions-Backups (`preloader`, `lk`, `tee`, `boot`, `recovery`/`swdl`, `persist`) über SSH vom
+  laufenden Dot 2 (auch Echo 2, Dot 3, Echo Input) auf den Rechner
+  ([techo5-dot#81](https://github.com/HuskerMinion/techo5-dot/issues/81)).
+- **Dateisystem-Prüfung beim Start und neuer Sensor:** `boot.sh` prüft `/data` jetzt vor dem
+  Mounten mit `e2fsck`. In Home Assistant erscheinen ein Diagnosesensor **filesystem_errors** und
+  eine Schaltfläche **Check filesystem and reboot**; auf der Einrichtungsseite kommt eine
+  **Storage**-Karte dazu.
+- **Quiet-Hours: LED-Ring-Animationen dimmen:** Während der ruhigen Stunden werden jetzt auch
+  Bewegungsanimationen des LED-Rings gedimmt, nicht nur Dauerlichter
+  ([techo5-dot#83](https://github.com/HuskerMinion/techo5-dot/issues/83)).
+- **Ansagen mit Text:** `announce_house`-Aufrufe mit Reintext sprechen den Text jetzt über die
+  TTS-Pipeline, statt nur den Ankündigungs-Ton zu spielen.
+- **Weitere Fixes (Daemon v1.6.60):** `AnnounceFinished` wartet auf das Ende des abgespielten
+  Tons, bevor der nächste `tts.speak`-Aufruf ausgelöst wird
+  ([techo5#830](https://github.com/HuskerMinion/techo5/issues/830)); die Nächstes-Gerät-Auswahl
+  berücksichtigt Peer-Wecksignale, die Home Assistant bereits bestätigt hat
+  ([techo5#832](https://github.com/HuskerMinion/techo5/issues/832)); External-ASP-Mikrofon-Capture
+  versucht nach Fallback auf rohe Mikrofone mit exponentiellem Backoff erneut, statt bis zum
+  Neustart ungetuned zu bleiben
+  ([techo5#841](https://github.com/HuskerMinion/techo5/issues/841)); Bluetooth-Pairing hält den
+  BLE-Proxy-Scan für 30 Sekunden, damit klassische Bluetooth-Suche und Verbindungsaufbau nicht
+  ausgehungert werden
+  ([techo5#836](https://github.com/HuskerMinion/techo5/issues/836)).
+- **Dot 5 (`cannoli`):** OTA-Updates über Home Assistant, Lautsprecher-Mixer-Steuerung und
+  Installer-Verbesserungen – betrifft den Dot 2 nicht direkt.
+
+### v1.0.86 (02.12.2026)
+[Release dot-v1.0.86](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.86) und
+[Daemon v1.6.59](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.59):
+- **Dot 2 unverändert:** Dieses Release bringt ausschließlich Neuerungen für den Echo Dot 5. Gen.
+  (`cannoli`): eingebauter Lautsprecher (TAS2764-Verstärker), `techo5-only`-Boot, Dual-Slot-OTA
+  und aktualisierter `firebreak`-Installer-Ablauf. Für den **Dot 2 sind keine Änderungen
+  enthalten**.
 
 ### v1.0.85 (01.12.2026)
 
