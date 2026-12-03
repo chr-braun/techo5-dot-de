@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.87** (02.12.2026), TECHO5-Daemon **v1.6.60**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.89** (03.12.2026), TECHO5-Daemon **v1.6.62**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.87)](#7-neue-funktionen-v1073-bis-v1087)
+7. [Neue Funktionen (v1.0.73 bis v1.0.89)](#7-neue-funktionen-v1073-bis-v1089)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,48 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.87)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.89)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 02.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 03.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.89 (03.12.2026)
+[Release dot-v1.0.89](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.89) und
+[Daemon v1.6.62](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.62):
+- **Klingelnden Alarm oder Timer per Stimme stoppen
+  ([techo5#852](https://github.com/HuskerMinion/techo5/issues/852)):** Ein „Stopp“ über einem
+  klingelnden Alarm oder Timer unterbricht den Ton sofort, damit das nächste Wort gehört wird;
+  auch ein leiseres „Stopp“ zählt, solange der Dot selbst klingelt (danke @rabacen).
+- **`media_stop` aus Home Assistant
+  ([techo5#847](https://github.com/HuskerMinion/techo5/issues/847)):** Beendet einen lokalen
+  Stream oder Radiosender und leert die Uhr; Music-Assistant-Titel pausieren weiterhin statt
+  zu stoppen (danke @Open-Supporter).
+- **SIP ohne Verschlüsselung
+  ([techo5#849](https://github.com/HuskerMinion/techo5/issues/849)):** Anrufe von einem
+  SIP-Server ohne Verschlüsselung (z. B. einer FRITZ!Box oder einem Home-Assistant-VoIP-Stack)
+  klingeln jetzt; die Firewall lässt diesen Server während der Anmeldung auf den Leitungs-Port
+  durch (danke @ngoc-minh-do).
+- **Userdata-Prüfung beim Start:** Die Boot-Prüfung überspringt eine bereits gemountete
+  Partition. Betrifft den Echo Dot 3. Gen.; am Dot 2 keine Auswirkung.
+
+### v1.0.88 (03.12.2026)
+[Release dot-v1.0.88](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.88) und
+[Daemon v1.6.61](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.61):
+- **Add-on-Scratchordner im RAM (`tmp_mb` / `tmp1`):** Nicht privilegierte Add-ons können einen
+  größenbegrenzten `tmpfs`-Ordner unter `/run/techo5-addons/<id>/tmp` anfordern
+  (`TECHO5_ADDON_TMP`, `nosuid,nodev,noexec`), der temporäre Dateien vom Flash fernhält und
+  beim Beenden des Add-ons automatisch ausgehängt wird. Für den Dot 2 relevant, sobald
+  Add-ons im Katalog erscheinen.
+- **Bluetooth-Pairing-Stabilität:** Das Audio-Pairing für Android-Telefone mit zwei UUIDs
+  (Audio + HID) bleibt erhalten; Nicht-Audio-HID-Profile bleiben auf Geräten ohne Bildschirm
+  deaktiviert.
+- **Weitere Neuerungen im Daemon v1.6.61:** Bluetooth-Gamepads und -Tastaturen (Echo Show),
+  Multi-Touch in `panel.touch`, Video-Fortsetzen per `start_ms`, arabisches RTL-Rendering,
+  katalanische Wortuhr – betreffen den Dot 2 nicht.
 
 ### v1.0.87 (02.12.2026)
 [Release dot-v1.0.87](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.87) und
