@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.89** (03.12.2026), TECHO5-Daemon **v1.6.62**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.90** (04.12.2026), TECHO5-Daemon **v1.6.63**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.89)](#7-neue-funktionen-v1073-bis-v1089)
+7. [Neue Funktionen (v1.0.73 bis v1.0.90)](#7-neue-funktionen-v1073-bis-v1090)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,36 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.89)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.90)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 03.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 04.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.90 (04.12.2026)
+[Release dot-v1.0.90](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.90) und
+[Daemon v1.6.63](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.63):
+
+- **Lichtring-Looks aus Add-ons (turn1):** Ein Add-on kann jetzt einen eigenen Lichtring-Look
+  für Sprach-Turns hinzufügen. Er erscheint in Home Assistant neben **Wake-Word-Effekt**,
+  **Denkeffekt** und **Antworteffekt** unter dem Namen des Add-ons. Wird er als
+  Wake-Word-Effekt gewählt (die anderen beiden auf „Standard“), spielt er für den gesamten
+  Turn. Das Add-on sieht dabei nicht, was gesagt wird; eigene Signale des Dots (Stummschalten,
+  Wecker, Fehler, Lautstärke) überlagern ihn weiterhin. Läuft das Add-on nicht, zeigt der Ring
+  den eingebauten Pulse-Effekt, die Auswahl bleibt gespeichert. Das Beispiel-Add-on
+  [Pulse](https://github.com/HuskerMinion/techo5-turn-pulse) im Katalog zeigt die
+  Implementierung.
+- **Remote-API – leere Entitätsliste behoben
+  ([techo5#851](https://github.com/HuskerMinion/techo5/issues/851)):** `GET /api/v1/entities`
+  lieferte eine leere Liste, wenn ein Sensor oder eine Zahl keinen gültigen Messwert hatte;
+  solche Zustände sind jetzt `null` (danke @Tonkolab).
+- **Netzwerkbibliotheken für Add-ons und Turn-Screen-Looks (Daemon v1.6.63):** Der Daemon
+  bringt gemeinsam genutzte Netzwerkordner (SMB 2/3) für Add-ons sowie Turn-Screen-Looks aus
+  Add-ons – beides betrifft den Dot 2 noch nicht direkt (kein Bildschirm, Add-ons im
+  Dot-Katalog noch ausstehend).
 
 ### v1.0.89 (03.12.2026)
 [Release dot-v1.0.89](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.89) und
