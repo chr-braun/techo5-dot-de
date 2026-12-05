@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.90** (04.12.2026), TECHO5-Daemon **v1.6.63**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.91** (05.12.2026), TECHO5-Daemon **v1.6.64**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.90)](#7-neue-funktionen-v1073-bis-v1090)
+7. [Neue Funktionen (v1.0.73 bis v1.0.91)](#7-neue-funktionen-v1073-bis-v1091)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,42 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.90)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.91)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 04.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 05.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.91 (04.12.2026)
+[Release dot-v1.0.91](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.91) und
+[Daemon v1.6.64](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.64):
+
+- **Klarere Sprachantworten
+  ([techo5#858](https://github.com/HuskerMinion/techo5/issues/858)):** Antworten werden jetzt
+  mit der nativen Rate des Lautsprechers (48 kHz) abgespielt – so wie Ankündigungen –, statt
+  mit den 16 kHz, die Home Assistant für einen Sprachsatelliten erzeugt. **Reply-Delivery**
+  behält seine drei Auswahlmöglichkeiten. Kann der Dot die HA-Adresse für eine Antwort nicht
+  erreichen, holt er sie bis zum nächsten Neustart über die Sprachverbindung. Ein Dot, der sich
+  aus diesem Grund bereits selbst auf „Streamed" umgestellt hatte, bleibt beim ersten Neustart
+  nach dem Update für eine Antwort stumm, während er zurückschaltet.
+- **„Stopp" stoppt Music Assistant
+  ([techo5#868](https://github.com/HuskerMinion/techo5/issues/868)):** Ein Sprachbefehl „Stopp"
+  oder ein Druck auf den Action-Button beendet jetzt auch die Wiedergabe von Music Assistant
+  (danke @dmit2k).
+- **Home-Assistant-Logs
+  ([techo5#871](https://github.com/HuskerMinion/techo5/issues/871)):** Wenn Home Assistant die
+  Logs des Dots abonniert, werden gepufferte Zeilen jetzt mit einer einzigen Zusammenfassungszeile
+  übergeben, statt mit rund 256 einzelnen „1 log lines dropped"-Warnungen (danke @hoschy1987).
+- **Wake Words:** Ein microWakeWord-Modell, das den Front-End-Namen enthält, für den es
+  trainiert wurde, läuft auf genau diesem Front-End.
+- **Echo Dot 4. Gen. (brownie):** Erster Port, läuft auf einer Einheit.
+  `tools/install-brownie.py` bringt den Dot 4 in einem Durchlauf von Fire OS zu TECHO5; Fire
+  OS bleibt in Slot A als Rückweg erhalten. Wake Word, Assist, Lautsprecher, vier Mikrofone,
+  Lichtring, Tasten und WLAN funktionieren; Bluetooth, signierte Updates aus HA und einige
+  weitere Punkte fehlen noch. Betrifft den Dot 2 nicht.
 
 ### v1.0.90 (04.12.2026)
 [Release dot-v1.0.90](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.90) und
