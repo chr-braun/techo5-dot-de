@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.91** (05.12.2026), TECHO5-Daemon **v1.6.64**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.92** (06.12.2026), TECHO5-Daemon **v1.6.65**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.91)](#7-neue-funktionen-v1073-bis-v1091)
+7. [Neue Funktionen (v1.0.73 bis v1.0.92)](#7-neue-funktionen-v1073-bis-v1092)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,40 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.91)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.92)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 05.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 06.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.92 (06.12.2026)
+[Release dot-v1.0.92](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.92) und
+[Daemon v1.6.65](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.65):
+
+- **Wecker per HA-Aktion ändern
+  ([techo5#881](https://github.com/HuskerMinion/techo5/issues/881)):** Die neue Aktion
+  `alarm_update_id` in Home Assistant ändert die Uhrzeit eines bestehenden Weckers oder
+  schaltet ihn ein und aus, ohne die übrigen Felder anzutasten (danke @udomichel).
+- **Gemini-Live-Folgefragen
+  ([techo5#889](https://github.com/HuskerMinion/techo5/issues/889)):** Eine Folgefrage bleibt
+  nicht mehr im Denkzustand hängen (danke @bostoneboy).
+- **SSH-Anmeldebanner:** Nach dem Login über SSH zeigt der Dot seinen Namen, Modell, Version,
+  Adresse, Speicher und Laufzeit.
+- **Installer – Echo 2. Gen. unter Fire OS 5
+  ([techo5-dot#92](https://github.com/HuskerMinion/techo5-dot/issues/92)):** Steckt ein Echo
+  2. Gen. noch unter Fire OS 5 statt Fire OS 6, benennt der Installer das jetzt ausdrücklich
+  und erklärt, was zu tun ist.
+- **Weitere Neuerungen im Daemon v1.6.65:** Schnellerer Start ohne Home-Assistant-Zugang (nach
+  15 statt 60 Sekunden, [techo5#896](https://github.com/HuskerMinion/techo5/issues/896)), neue
+  Add-on-Fähigkeiten (Geräteereignisse, Vollbild-Seiten, gestaltete Turn-Looks, Namensleisten-Chips)
+  sowie Dashboard-Graphen und Kalender-Auswahl auf der Einrichtungsseite – das meiste davon
+  betrifft den Dot 2 noch nicht (kein Bildschirm, Add-ons im Dot-Katalog noch ausstehend).
+- **Echo Dot 5. Gen. (cannoli):** Lautsprecher-Abstimmung wie Original-Firmware, geringere
+  Latenz, Mainline-Kernel-Hardwarepfade – betrifft den Dot 2 nicht. Echo Dot 4. Gen.
+  (brownie): optionaler TECHO5-only-Modus.
 
 ### v1.0.91 (04.12.2026)
 [Release dot-v1.0.91](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.91) und
