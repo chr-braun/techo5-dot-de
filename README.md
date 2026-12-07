@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.92** (06.12.2026), TECHO5-Daemon **v1.6.65**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.93** (07.12.2026), TECHO5-Daemon **v1.6.66**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.92)](#7-neue-funktionen-v1073-bis-v1092)
+7. [Neue Funktionen (v1.0.73 bis v1.0.93)](#7-neue-funktionen-v1073-bis-v1093)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,49 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.92)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.93)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 06.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 07.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.93 (07.12.2026)
+[Release dot-v1.0.93](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.93) und
+[Daemon v1.6.66](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.66):
+
+- **„Stop“ leiser sprechen
+  ([techo5#901](https://github.com/HuskerMinion/techo5/issues/901)):** Der Echo-Canceller lernt
+  jetzt auch während einer laufenden Antwort weiter. Beim Echo Dot 2. Gen. wird zusätzlich das
+  Echosignal aus dem gebildet, was der Lautsprecher tatsächlich ausgespielt hat, statt aus dem
+  Loopback-Signal, das den Raumklang enthielt. „Stop“ stoppt eine laute Antwort nun mit
+  normaler Stimmstärke; ein Befehl, der knapp nicht erkannt wurde, dämpft die Wiedergabe kurz,
+  damit der nächste Versuch Gehör findet (danke @Skwerl23).
+- **Kürzeres Rauschen nach Tönen am Echo Dot 2. Gen.
+  ([dot#93](https://github.com/HuskerMinion/techo5-dot/issues/93)):** Der Verstärker geht
+  3 Sekunden nach dem letzten Ton in den Ruhezustand statt nach 10, sodass das Nachzieh-Rauschen
+  spürbar kürzer ist (danke @thegreentoolboxguy).
+- **AirPlay stabiler
+  ([dot#96](https://github.com/HuskerMinion/techo5-dot/issues/96)):** Der WLAN-Wächter baut
+  die Verbindung nicht neu auf, solange ein Telefon oder Rechner per AirPlay auf den Dot
+  streamt – was bisher bei jedem Home-Assistant-Verbindungsabfall Lieder unterbrach. AirPlay-
+  Warnungen und Lücken sind jetzt im Diagnose-Download enthalten (danke @thach1093-ai).
+- **Confirm Wake auf langsameren Servern
+  ([techo5#795](https://github.com/HuskerMinion/techo5/issues/795)):** Home Assistant bekommt
+  3 Sekunden ab dem Moment, in dem sein Wake-Word-Engine zu hören beginnt (vorher 1,5 s, was
+  auf Servern langsamer als ein Pi 5 die meisten echten Wakes ablehnte). Ein vom Verifier
+  abgelehntes Wake endet jetzt still; die Mikrofone puffern 10 Sekunden, sodass eine späte
+  Bestätigung den Anfang der Aussage noch enthält (danke @kikostefanov-lab, @nachtschatt3n
+  und @Skwerl23).
+- **Nächstes Gerät: kein doppelter Aufruf bei Trial-Wake-Word:** Geräte vergleichen Wake Words
+  ohne angehängte Trial-Kennung, sodass nur ein Dot antwortet, wenn auf einem Gerät gerade
+  eine neue Wortversion erprobt wird.
+- **Fehlerbehebungen:** Der Diagnose-Download enthält jetzt den letzten Kernel-Absturz;
+  Fragen nach der Raumtemperatur werden nicht mehr als Wetterfrage gezählt. Echo Dot 4. Gen.:
+  korrigierte Mikrofongeometrie, Speaker-ID wie Fire OS und halbierte Beamforming-Zeit –
+  betrifft den Dot 2 nicht.
 
 ### v1.0.92 (06.12.2026)
 [Release dot-v1.0.92](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.92) und
