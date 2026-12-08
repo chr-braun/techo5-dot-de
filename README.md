@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.93** (07.12.2026), TECHO5-Daemon **v1.6.66**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.95** (08.12.2026), TECHO5-Daemon **v1.6.68**, Home Assistant 2026.11,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.93)](#7-neue-funktionen-v1073-bis-v1093)
+7. [Neue Funktionen (v1.0.73 bis v1.0.95)](#7-neue-funktionen-v1073-bis-v1095)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,46 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.93)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.95)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 07.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 08.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.95 (08.12.2026)
+[Release dot-v1.0.95](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.95) und
+[Daemon v1.6.68](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.68):
+
+- **Zweite Wake-Word-Pruefung durch Home Assistant
+  ([techo5#795](https://github.com/HuskerMinion/techo5/issues/795)):** Mit der Vorschau
+  „Next-generation voice“ in Home Assistant 2026.12 und der Voice-Support-App schickt der Dot
+  die zwei Sekunden vor einem erkannten Wake mit, sodass Home Assistant das Wort ein zweites
+  Mal prueft. Ein falsch erkannter Wake endet dann still; hoeren mehrere Satelliten dasselbe
+  Wake Word, antwortet der Dot, der es am klarsten gehoert hat. Einzustellen gibt es am Dot
+  nichts – Home Assistant fragt nur ab, wenn alle Wake Words des Dots von der App geprueft
+  werden koennen (derzeit „Okay Nabu“, „Hey Jarvis“, „Hey Mycroft“); sonst aendert sich nichts.
+  Telefonate, Stummschaltung und Aufnahmen bleiben von der Pruefung ausgenommen
+  (danke @nachtschatt3n und @Skwerl23).
+
+### v1.0.94 (08.12.2026)
+[Release dot-v1.0.94](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.94) und
+[Daemon v1.6.67](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.67):
+
+- **AirPlay ohne Ruckler am Echo Dot 2. Gen.
+  ([dot#96](https://github.com/HuskerMinion/techo5-dot/issues/96)):** AirPlay haelt jetzt
+  600 ms Vorlauf statt 300 ms vor, was einen Ruckler alle paar Sekunden beendet hat (79 Luecken
+  in fuenf Minuten vorher, danach keine); die Wiedergabe bleibt dabei synchron zum Telefon
+  (danke @thach1093-ai).
+- **AirPlay-Fortsetzung:** Wird ein auf dem Telefon pausierter Titel fortgesetzt, spielt der Dot
+  nicht mehr kurz den Moment vor der Pause an.
+- **Woechentlicher Flash-Trim:** Einmal pro Woche wird nachts, waehrend der Dot nicht genutzt
+  wird, der freie Speicherplatz von /data getrimmt; der Sensor fuer geschriebene Flash-Daten
+  zaehlt diesen Trim nicht mit.
+- **Music Assistant ([techo5#762](https://github.com/HuskerMinion/techo5/issues/762)):** Ein
+  Sender aus Music Assistant wird jetzt als „Radio“ gemeldet (danke @udomichel).
 
 ### v1.0.93 (07.12.2026)
 [Release dot-v1.0.93](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.93) und
