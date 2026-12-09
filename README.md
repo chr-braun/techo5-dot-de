@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.95** (08.12.2026), TECHO5-Daemon **v1.6.68**, Home Assistant 2026.11,
+> **Stand:** TECHO5 Dot **v1.0.97** (09.12.2026), TECHO5-Daemon **v1.6.70**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.95)](#7-neue-funktionen-v1073-bis-v1095)
+7. [Neue Funktionen (v1.0.73 bis v1.0.97)](#7-neue-funktionen-v1073-bis-v1097)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,63 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.95)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.97)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 08.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 09.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.97 (09.12.2026)
+[Release dot-v1.0.97](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.97) und
+[Daemon v1.6.70](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.70):
+
+- **Raumton für Add-ons bleibt aus Gesprächen heraus:** Ein Add-on, das den Raum hören darf
+  (`mic.listen`, siehe v1.0.96), bekommt bei einem Anruf, Drop In oder einer Gegensprechverbindung
+  nichts mehr – und noch eine Sekunde danach ebenfalls nicht. Der Daemon v1.6.70 nimmt dabei
+  auch das erste Klingeln eines Anrufs und den Beginn eines Gesprächs über eine Kamera mit auf.
+- Nur für die Show-Displays: Schnelles Vor- und Zurückschalten der Radiosender (drei schnelle
+  Taps) lässt nicht mehr den zuletzt gewählten Sender als einfaches Medium weiterlaufen
+  (Daemon v1.6.70, danke @rajil).
+
+### v1.0.96 (09.12.2026)
+[Release dot-v1.0.96](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.96) und
+[Daemon v1.6.69](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.69):
+
+- **Raumton für Add-ons (`mic.listen`):** Ein Add-on, dem du es erlaubst, kann über den
+  Mikrofonstream des Wake Words den Raum hören, zum Beispiel für Geräuschalarme. Bei
+  stummgeschalteten Mikrofonen kommt nichts an. Der Home-Assistant-Sensor „Add-on listening“
+  zeigt an, wenn eines zuhört. Beim Installieren eines solchen Add-ons wird die Berechtigung
+  ausdrücklich abgefragt.
+- **Ton-Filter für Add-ons (`sound.tone`):** Add-ons können den Klang mit bis zu fünf Filtern
+  formen, ohne eine Frequenz insgesamt um mehr als 6 dB anzuheben. Das erste ist das
+  **EQ-Add-on** im Katalog: drei Mittenbänder (500 Hz, 1,2 kHz, 3 kHz) als Zahlenregler in
+  Home Assistant, nach einer Idee von gitze
+  ([techo5#927](https://github.com/HuskerMinion/techo5/issues/927)).
+- **Ogg-Radiostreams ([techo5#928](https://github.com/HuskerMinion/techo5/issues/928)):**
+  Ogg-Vorbis- und Ogg-Opus-Streams und -Dateien spielen jetzt, auch von Sendern, die pro Lied
+  einen neuen Stream aneinanderhängen.
+- **Nächstes Gerät antwortet
+  ([techo5-dot#102](https://github.com/HuskerMinion/techo5-dot/issues/102)):** Ein Wake Word,
+  das noch einmal gesagt wird, während ein anderes Gerät gerade antwortet, wird fair gewertet.
+  So antwortet das Gerät, das es am besten gehört hat.
+- **„Stop“ über dem eigenen Klingelton
+  ([techo5#852](https://github.com/HuskerMinion/techo5/issues/852)):** Solange das Gerät selbst
+  klingelt, genügt ein leiseres „Stop“, um es zu beruhigen.
+- **Echo Dot 2. Gen., Start
+  ([techo5-dot#101](https://github.com/HuskerMinion/techo5-dot/issues/101)):** Das Boot-Image
+  fordert Fastboot nur noch bei dem kaeru-Build an, von dem bekannt ist, dass er es behält.
+  Andere kaeru-Builds bleiben nach einem Neustart dadurch nicht mehr im Fastboot hängen.
+- **Radioname:** Eine einfache Medien-URL, eine Durchsage oder empfangenes Audio zeigt nicht
+  mehr den zuletzt gespielten Sender an.
+- **Installer unter Windows:** In Git Bash sagt die Frage nach dem WLAN-Passwort jetzt, dass man
+  stattdessen die Eingabeaufforderung oder PowerShell (oder winpty) nutzen soll, statt
+  stumm zu warten.
+- Der Daemon v1.6.69 bringt außerdem vor allem Neues für die Show-Displays (zum Beispiel
+  Add-on-Startbildschirme, Wischen zwischen Kameras, ein WLAN-Treiber-Fix für Show 5 und
+  Show 8); Einzelheiten stehen in den Release-Notizen.
 
 ### v1.0.95 (08.12.2026)
 [Release dot-v1.0.95](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.95) und
