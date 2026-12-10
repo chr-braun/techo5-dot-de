@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.97** (09.12.2026), TECHO5-Daemon **v1.6.70**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.98** (10.12.2026), TECHO5-Daemon **v1.6.71**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.97)](#7-neue-funktionen-v1073-bis-v1097)
+7. [Neue Funktionen (v1.0.73 bis v1.0.98)](#7-neue-funktionen-v1073-bis-v1098)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,67 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.97)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.98)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 09.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 10.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.98 (09.12.2026)
+[Release dot-v1.0.98](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.98) und
+[Daemon v1.6.71](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.71):
+
+- **Diashow: Fotoquelle an einem Ort einstellen:** Die Setup-Seite bekommt unter "Bildschirm" den
+  Bereich "Fotoquelle": Ordner durchsuchen, einen oder mehrere Ordner bzw. Alben fuer dieselbe
+  Diashow nutzen, Ordner ausschliessen (einer pro Zeile, `*` funktioniert innerhalb eines
+  Ordnernamens) und die Trefferzahl des letzten Scans sehen. Dieselben Einstellungen gibt es als
+  Home-Assistant-Entitaeten (`text.*_slideshow_source`, `text.*_slideshow_sources`,
+  `text.*_slideshow_exclude`); eine Aenderung scannt sofort neu. NAS-eigene Ordner (`@eaDir`,
+  `#recycle`, `.@__thumb`, Snapshots, Papierkorb) werden automatisch uebersprungen
+  ([techo5#940](https://github.com/HuskerMinion/techo5/issues/940), danke @rubenzori86).
+- **Diashow: Foto oder Ordner ausblenden:** Langes Druecken auf ein Diashow-Foto zeigt "Dieses
+  Foto ausblenden" bzw. "Diesen Ordner ausblenden"; das Zuruecknehmen erfolgt auf der Setup-Seite.
+- **Diashow: "An diesem Tag":** Bei aktivierten Erinnerungen zeigt die Diashow etwa einmal pro
+  Stunde Fotos, die am heutigen Datum in frueheren Jahren aufgenommen wurden – zuerst als Collage,
+  dann einzeln mit Hinweisen wie "vor 8 Jahren". Die Uebergaenge zwischen Fotos sind zudem
+  weicher.
+- **Timer des Geraets in der Home-Assistant-Timerliste:** Am Geraet gesetzte Timer erscheinen in
+  der Timerliste von Home Assistant; Pausieren, Fortsetzen, Zeit hinzufuegen oder Abbrechen dort
+  wirkt sich auch am Geraet aus
+  ([techo5#755](https://github.com/HuskerMinion/techo5/issues/755), danke @tioan). Ein neues
+  Blueprint setzt und steuert die Timer des Geraets per Sprache
+  ([techo5#880](https://github.com/HuskerMinion/techo5/issues/880), danke @gurrier).
+- **Werks-Aktivierungswoerter: entfernen, zuruecksetzen, ersetzen:** "Cache leeren" loescht die
+  mitgelieferten Aktivierungswoerter nicht mehr. Auf der Setup-Seite laesst sich eines entfernen
+  (bleibt nach einem Neustart entfernt), alle zuruecksetzen oder eines durch ein eigenes Modell
+  mit gleichem Namen ersetzen – die ID fuer die Aktivierungswort-Pruefung in Home Assistant bleibt
+  dabei erhalten.
+- **Spotify verweigert die Wiedergabe:** Verweigert Spotify bei Spotify Connect den Schluessel
+  fuer einen Titel, meldet das Geraet dies mit einem leisen Hinweis auf dem Bildschirm; die
+  Setup-Seite zeigt bei "Play to this device" eine Warnung mit Verweis auf die
+  Workaround-Beschreibung in setup.md.
+- **Home Assistants Aktivierungswort-Pruefung hoert das ganze Wort:** Das an Home Assistant
+  gesendete Audio laeuft nun 300 ms ueber die Erkennung hinaus, bis das Wort zu Ende ist – zu kurz
+  abgeschnitten wurde es zuvor oft abgelehnt.
+- **Spotify Connect: ein in einer Playlist gewaehlter Titel spielt,** nicht der erste Titel der
+  Playlist ([techo5#945](https://github.com/HuskerMinion/techo5/issues/945), danke @heidrich76).
+- **Sendspin ueber VPN:** Der Player wird verfuegbar, sobald seine Uhr einen ersten Zeitwert hat,
+  sodass ein Music-Assistant-Server ueber eine langsame Verbindung wiedergibt
+  ([techo5#943](https://github.com/HuskerMinion/techo5/issues/943), danke @rajil).
+- **"Naechstgelegenes Geraet":** Ein leises Aktivierungswort, das auf die Zustimmung von Home
+  Assistant wartet, lenkt ein Geraet nicht mehr von einem Geraet ab, das es besser gehoert hat –
+  so antworten nicht mehr zwei Geraete gleichzeitig
+  ([techo5#944](https://github.com/HuskerMinion/techo5/issues/944), danke @rabacen).
+- **Schnellere Lautsprecherverarbeitung**
+  ([techo5#856](https://github.com/HuskerMinion/techo5/issues/856), danke @b0bs0n).
+- Zusaetzlich betreffen einige Aenderungen vor allem andere Geraete: eigene Lautsprecher- und
+  Verstaerkereinstellungen fuer den Echo Dot 4. Gen., ein Watchdog-Neustart fuer Show 5/8, eine
+  Kalenderkorrektur fuer Skylight Calendar 15 und Fixes bei Kalenderwiederholungen
+  ([techo5#947](https://github.com/HuskerMinion/techo5/issues/947),
+  [techo5#942](https://github.com/HuskerMinion/techo5/issues/942), danke @Xeltic69).
 
 ### v1.0.97 (09.12.2026)
 [Release dot-v1.0.97](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.97) und
