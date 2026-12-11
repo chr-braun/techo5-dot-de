@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.98** (10.12.2026), TECHO5-Daemon **v1.6.71**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.100** (11.12.2026), TECHO5-Daemon **v1.6.73**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.98)](#7-neue-funktionen-v1073-bis-v1098)
+7. [Neue Funktionen (v1.0.73 bis v1.0.100)](#7-neue-funktionen-v1073-bis-v10100)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,82 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.98)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.100)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 10.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 11.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.100 (11.12.2026)
+[Release dot-v1.0.100](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.100) und
+[Daemon v1.6.73](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.73):
+
+- **Aktivierungswoerter aus Add-ons ([techo5#866](https://github.com/HuskerMinion/techo5/issues/866)):**
+  Ein Add-on kann eigene Aktivierungswoerter mitbringen (neue Faehigkeit `wake.detect`, beim
+  Installieren fett angezeigt). Sie erscheinen als "<Wort> (<Add-on>)" in den
+  Aktivierungswort-Listen in Home Assistant, auf dem Bildschirm und auf der Setup-Seite; wird
+  eines gewaehlt, startet ein erkanntes Wort einen Sprachdurchgang genauso wie das eigene
+  Aktivierungswort von TECHO5. Das Stopp-Wort bleibt weiterhin TECHO5s eigenes.
+- **Eigene Zertifizierungsstelle ([techo5#918](https://github.com/HuskerMinion/techo5/issues/918),
+  [techo5#949](https://github.com/HuskerMinion/techo5/issues/949), danke @zstinnett):** Unter
+  "Netzwerk -> Eigene Zertifizierungsstelle" laesst sich auf der Setup-Seite eine eigene
+  Zertifizierungsstelle eintragen. Das Geraet vertraut dann entsprechend signierten Servern fuer
+  eigene HTTPS-Verbindungen, etwa zu Home Assistant, Music Assistant, Videostreams, dem
+  Aktivierungswort-Trainer und Tailscale. Updates nutzen weiterhin ausschliesslich die
+  oeffentlichen Zertifikate.
+- **Add-ons erkennen, wenn eine Antwort zu hoeren ist
+  ([techo5#962](https://github.com/HuskerMinion/techo5/issues/962), danke @Noursme):** Das
+  Sprachereignis `replying` wird erneut mit `audio: true` gesendet, sobald der Ton der Antwort
+  tatsaechlich beginnt. So kann ein Add-on die Wartezeit einer langsamen Sprachausgabe von der
+  eigentlichen Antwort unterscheiden.
+- **Installierte Add-ons als Zeilen:** Die Setup-Seite listet installierte Add-ons wie den Katalog
+  als eingeklappte Zeilen mit einem farbigen Punkt und einem Wort zum Zustand (rot bei Problem,
+  blau bei Update, gruen laufend, grau gestoppt); Probleme stehen zuerst.
+- **Schnelle Antwort behaelt ihr erstes Wort
+  ([techo5#960](https://github.com/HuskerMinion/techo5/issues/960), danke @gitze):** Stellt Home
+  Assistant eine Rueckfrage, beginnt der folgende Sprachdurchgang schon, waehrend die Frage noch
+  zu Ende klingt. Dadurch wird etwa ein sofortiges "ausschalten" nicht mehr als "Schalte" erkannt.
+- **Gespeicherte WLAN-Netzwerke
+  ([techo5#894](https://github.com/HuskerMinion/techo5/issues/894), danke @jukoe55):** Das Geraet
+  behaelt das zuletzt gewaehlte Netzwerk, statt bei gleicher Priorität auf ein aelteres
+  zurueckzufallen. Nach einem Update aus einer frueheren Version bleibt die alte Reihenfolge
+  erhalten, bis das Netzwerk einmal erneut auf der Setup-Seite ausgewaehlt wird.
+- **Zertifikatspruefung uebersprungen gilt jetzt fuer jeden Download ([techo5#953]
+  (https://github.com/HuskerMinion/techo5/issues/953), danke @mzsven):** Der Schalter wirkt jetzt
+  auch auf eigene Mediastreams des Geraets, sodass etwa ein selbstsigniertes
+  Home-Assistant-Media-Proxy abspielt. Er gilt ab dem Start, noch bevor Einstellungen
+  wiederhergestellt werden.
+- **Kalender-Termine mit Dauer in Tagen
+  ([techo5#952](https://github.com/HuskerMinion/techo5/issues/952), danke @Xeltic69):** Solche
+  Termine enden weiterhin zur richtigen Uhrzeit, auch wenn in diesem Zeitraum die Uhren
+  umgestellt werden.
+- Weitere Aenderungen in diesem Release betreffen vor allem andere Geraete (Echo Show, Spot,
+  Lenovo ThinkSmart View) und sind fuer den Echo Dot 2. Gen. nicht relevant.
+
+### v1.0.99 (10.12.2026)
+[Release dot-v1.0.99](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.99) und
+[Daemon v1.6.72](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.72):
+
+- **Anrufe: die eigene Stimme kommt durch, waehrend die Gegenseite spricht
+  ([techo5#484](https://github.com/HuskerMinion/techo5/issues/484), danke @rabacen;
+  [techo5#948](https://github.com/HuskerMinion/techo5/issues/948), danke @gungun974):** Waehrend
+  eines Anrufs oder Drop-In unterscheidet das Geraet jetzt eine im Raum sprechende Person vom Ton
+  der Gegenseite, selbst wenn dort etwa ein Fernseher laeuft. Ist "Aktivierungswort waehrend
+  Anrufen" eingeschaltet, funktionieren das Aktivierungswort und das Auflegen-Wort auch dann,
+  wenn die Gegenseite gerade spricht; der Ton der Gegenseite kann weiterhin weder den Anruf
+  beenden noch das Geraet aufwecken. Ein stummgeschaltetes Mikrofon zaehlt dabei nie als Stimme.
+- **Installierte Add-ons als Zeilen:** Die Setup-Seite zeigt installierte Add-ons als eingeklappte
+  Zeilen mit einem farbigen Punkt zum Zustand; Probleme stehen zuerst.
+- **Zertifikatspruefung uebersprungen gilt jetzt fuer jeden Download, Mediastreams
+  eingeschlossen ([techo5#953](https://github.com/HuskerMinion/techo5/issues/953), danke
+  @mzsven):** Dadurch spielt etwa ein selbstsigniertes Home-Assistant-Media-Proxy ab; die
+  Einstellung gilt bereits ab dem Start des Geraets.
+- **Kalender:** Termine mit einer in Tagen angegebenen Dauer enden weiterhin zur richtigen
+  Uhrzeit, auch wenn in diesem Zeitraum die Uhren umgestellt werden
+  ([techo5#952](https://github.com/HuskerMinion/techo5/issues/952), danke @Xeltic69).
 
 ### v1.0.98 (09.12.2026)
 [Release dot-v1.0.98](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.98) und
