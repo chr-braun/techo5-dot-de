@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.100** (11.12.2026), TECHO5-Daemon **v1.6.73**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.102** (13.12.2026), TECHO5-Daemon **v1.6.75**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.100)](#7-neue-funktionen-v1073-bis-v10100)
+7. [Neue Funktionen (v1.0.73 bis v1.0.102)](#7-neue-funktionen-v1073-bis-v10102)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,71 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.100)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.102)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 11.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 13.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.102 (13.12.2026)
+[Release dot-v1.0.102](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.102) und
+[Daemon v1.6.75](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.75):
+
+- **Add-on-Audio kennt den Lautsprecherbedarf des Geraets
+  ([techo5#995](https://github.com/HuskerMinion/techo5/issues/995),
+  [techo5#981](https://github.com/HuskerMinion/techo5/issues/981), danke @gitze):** Ein Add-on
+  mit eigener Audioausgabe erfaehrt ueber `audio.state`, wenn das Geraet den Lautsprecher
+  braucht, etwa bei einem Anruf, anderer Musik oder – sofern "Musik waehrend eines
+  Sprachdurchgangs" auf Pause steht – bei einer Sprachanfrage oder einem Alarm. So kann das
+  Add-on pausieren oder weiterspielen. Der Hinweistext zu `audio.play` erklaert dies nun in
+  jeder Sprache.
+- **Anmeldebanner mit mehr Angaben:** Beim Anmelden auf dem Geraet werden jetzt Kernel,
+  CPU-Temperatur, stummgeschaltete Mikrofone und der Boot-Slot angezeigt.
+- **WLAN-Verbindungen zuverlaessiger ([techo5#894](https://github.com/HuskerMinion/techo5/issues/894),
+  danke @jukoe55):** Eine Verbindung, die erst im letzten Moment zustande kommt, wird
+  beibehalten statt verworfen. Eine Verbindung, die zunaechst gelingt und dann abbricht, wird
+  nicht mehr faelschlich als falsches Passwort gemeldet.
+- **Setup-Seite ueber HTTPS:** Wird HTTPS fuer die Setup-Seite ausgeschaltet oder das
+  Zertifikat entfernt, leitet der Browser zur gewoehnlichen Seite weiter statt eine fehlerhafte
+  Verbindung anzuzeigen.
+- **Add-on-Updates praeziser geprueft ([techo5#983](https://github.com/HuskerMinion/techo5/issues/983)):**
+  Home Assistant stimmt neuen Leserechten eines Add-on-Updates nur zu, wenn sie bereits in der
+  angezeigten Zusammenfassung standen.
+
+### v1.0.101 (13.12.2026)
+[Release dot-v1.0.101](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.101) und
+[Daemon v1.6.74](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.74):
+
+- **Lautstaerke bei Toenen, Alarmen und Klingeln begrenzt
+  ([techo5#951](https://github.com/HuskerMinion/techo5/issues/951), danke
+  @thegreentoolboxguy):** Beim Echo Dot 2. Gen. klang ein Antipp-Ton ab Stufe 28 scharf. System-
+  toene, Audioclips, Alarme, Timer und Anrufklingeln steigen nun mit der Lautstaerke nur bis zum
+  Pegel von Stufe 25 und bleiben dort stehen; auf den obersten Stufen sind sie dadurch rund 9 dB
+  leiser als zuvor. Musik und Sprache sind davon nicht betroffen.
+- **Anrufe am Echo Dot 2. Gen. verbessert
+  ([techo5#948](https://github.com/HuskerMinion/techo5/issues/948), danke @gungun974):**
+  Waehrend eines Anrufs wird wieder eine Stimme im Raum gehoert, und das Aktivierungswort der
+  Gegenseite aus dem Lautsprecher startet keinen Sprachdurchgang mehr.
+- **Wettersuche beschleunigt ([techo5#985](https://github.com/HuskerMinion/techo5/issues/985),
+  danke @KrX3D):** Wetterquellen werden schneller gefunden, auch wenn Home Assistant seine
+  vollstaendige Entitaetenliste nicht liefern kann.
+- **Setup-Seite ueber HTTPS ([techo5#976](https://github.com/HuskerMinion/techo5/issues/976),
+  danke @tioan):** Die Setup-Seite kann optional mit einem eigenen Zertifikat ueber HTTPS
+  aufgerufen werden.
+- **Alarmdauer einstellbar ([techo5#977](https://github.com/HuskerMinion/techo5/issues/977),
+  danke @m-h-a):** Wie lange ein Alarm klingelt, ist jetzt einstellbar, standardmaessig 15
+  Minuten.
+- **Add-ons:** Neue Faehigkeit `audio.play` fuer eigene Audioausgabe eines Add-ons auf einem Dot
+  ([techo5#963](https://github.com/HuskerMinion/techo5/issues/963), danke @gitze); Updates, die
+  nur zusaetzliche Home-Assistant-Leserechte hinzufuegen, lassen sich direkt aus Home Assistant
+  installieren ([techo5#983](https://github.com/HuskerMinion/techo5/issues/983), danke
+  @nachtschatt3n); das Aktivierungswort-Modul eines Add-ons kann "<Wort>, stop" melden
+  ([techo5#988](https://github.com/HuskerMinion/techo5/issues/988), danke @xSzamanx).
+- **Ressourcen-Karte auf der Setup-Seite ([techo5#950](https://github.com/HuskerMinion/techo5/issues/950),
+  danke @borky):** Der Status-Reiter der Setup-Seite zeigt jetzt eine Ressourcen-Karte.
 
 ### v1.0.100 (11.12.2026)
 [Release dot-v1.0.100](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.100) und
