@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.102** (13.12.2026), TECHO5-Daemon **v1.6.75**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.103** (14.12.2026), TECHO5-Daemon **v1.6.76**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.102)](#7-neue-funktionen-v1073-bis-v10102)
+7. [Neue Funktionen (v1.0.73 bis v1.0.103)](#7-neue-funktionen-v1073-bis-v10103)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,47 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.102)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.103)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 13.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 14.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.103 (14.12.2026)
+[Release dot-v1.0.103](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.103) und
+[Daemon v1.6.76](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.76):
+
+- **Alarmanlagen-Panels im Dashboard ([techo5#999](https://github.com/HuskerMinion/techo5/issues/999),
+  danke @karlbofinger):** Ein Tipp auf die Kachel einer Alarmanlage oeffnet eine Karte mit den
+  Scharf-/Unscharf-Tasten, die das Panel bietet, sowie einem Zifferntastenfeld, falls ein Code
+  verlangt wird. Der Code geht direkt an Home Assistant und wird nie gespeichert, protokolliert
+  oder in einem Screenshot gezeigt. Nach 3 falschen Codes sperrt das Tastenfeld 30 Sekunden,
+  danach steigend bis 5 Minuten; ein Neustart setzt das nicht zurueck. Fuer ein Geraet mit
+  codepflichtigem Panel muss "Dem Geraet erlauben, Home-Assistant-Aktionen auszufuehren"
+  aktiviert sein, ausser Home Assistant laeuft ueber HTTPS.
+- **Add-ons koennen Lautstaerke und Stummschaltung setzen
+  ([techo5#994](https://github.com/HuskerMinion/techo5/issues/994),
+  [techo5#965](https://github.com/HuskerMinion/techo5/issues/965), danke @gitze):** Die neue
+  Faehigkeit `volume.set` erlaubt Add-ons, die Lautstaerke zu aendern oder den Dot
+  stummzuschalten. Der eingestellte Pegel wird gespeichert, sobald er sich stabilisiert hat.
+- **Neuer Aktivierungswortmodus "Alexa (Amazon's engine)"
+  ([techo5#866](https://github.com/HuskerMinion/techo5/issues/866), danke @xSzamanx):** Die
+  Erkennung nutzt Amazons eigene Engine, die beim Auswaehlen einmalig vom Fire OS des Geraets
+  kopiert wird – Amazon-Code wird also nicht mit TECHO5 ausgeliefert – und laeuft dann
+  isoliert, ohne Netzwerkzugriff, mit eigenem Benutzer und fest begrenzten Systemaufrufen. Sie
+  ist vorerst eine zusaetzliche Option; Standard bleibt weiterhin das eigene "Alexa" von
+  TECHO5. Dank an abort-retry-ignore fuer technolexa, dessen Helfer dafuer genutzt wird (MIT).
+- **Niederlaendisch wieder vollstaendig uebersetzt
+  ([techo5#997](https://github.com/HuskerMinion/techo5/issues/997), danke @christianschmidt).**
+- **Setup-Seite nur ueber das Tailnet zuverlaessiger abgesichert:** Die Firewall-Regel bleibt
+  auch dann einmalig bestehen, wenn die Firewall kurzzeitig nicht gelesen werden kann, und wird
+  nicht mehr versehentlich entfernt, wenn ein anderes Programm zwischenzeitlich eine eigene
+  Regel gesetzt hat.
+- **Build-Probleme behoben:** dbus ist jetzt auf Version 1.16.6 festgelegt, passend zur aktuell
+  von Alpine ausgelieferten Version, sodass ein frischer Build wieder gelingt.
 
 ### v1.0.102 (13.12.2026)
 [Release dot-v1.0.102](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.102) und
