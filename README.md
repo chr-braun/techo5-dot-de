@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.103** (14.12.2026), TECHO5-Daemon **v1.6.76**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.105** (15.12.2026), TECHO5-Daemon **v1.6.78**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.103)](#7-neue-funktionen-v1073-bis-v10103)
+7. [Neue Funktionen (v1.0.73 bis v1.0.105)](#7-neue-funktionen-v1073-bis-v10105)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,64 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.103)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.105)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 14.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 15.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.105 (15.12.2026)
+[Release dot-v1.0.105](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.105) und
+[Daemon v1.6.78](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.78):
+
+- **Echo Wall Clock: Letzte Synchronisierung und Jetzt synchronisieren
+  ([techo5-dot#117](https://github.com/HuskerMinion/techo5-dot/issues/117), danke
+  @dzats2019):** Ein diagnostischer Zeitstempel zeigt an, wann die Uhr zuletzt die Zeit
+  erhalten hat, dazu gibt es eine Taste, die das sofort erneut anstoesst. Die Uhr stellt sich
+  weiterhin beim Verbinden, nach 5 und 30 Sekunden sowie alle 30 Minuten automatisch.
+- **Sicherheitsalarm holt sich den Bildschirm zurueck:** Wechselt ein Alarm in Home Assistant
+  auf "scharf werdend" oder "ausgeloest", nimmt das Entsperr-Tastenfeld dem Add-on (z. B.
+  Browser, Spiele) jetzt den Bildschirm ab, statt verdeckt dahinter zu oeffnen. Auch eine
+  aufgenommene Ansage holt den Bildschirm zurueck.
+- **Antworten auf einem anderen Player:** Eine Antwort, die an einen Music-Assistant-Player
+  geschickt wird, wird nicht mehr zusaetzlich auf dem Echo abgespielt, wenn sie laenger als
+  15 Sekunden dauert. Lehnt ein Player die Antwort ab – auch verspaetet – spielt sie stattdessen
+  auf dem Echo, statt verloren zu gehen (danke @appsmj).
+
+### v1.0.104 (15.12.2026)
+[Release dot-v1.0.104](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.104) und
+[Daemon v1.6.77](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.77):
+
+- **"Alexa, stop" ueber Amazons eigene Engine
+  ([techo5#866](https://github.com/HuskerMinion/techo5/issues/866), danke @xSzamanx):** Der
+  Modus "Alexa (Amazon's engine)" beherrscht nun auch den Stopp-Befehl. Die Engine laedt das
+  Aktivierungswort-Modell fuer die Sprache, die das eigene Fire OS des Geraets dafuer hat
+  ([techo5#1009](https://github.com/HuskerMinion/techo5/issues/1009), danke @gungun974); beim
+  Echo Dot 2. Gen. ist das ausschliesslich en-US.
+- **Der Aktivierungs-Ton wartet auf Voice Support
+  ([techo5#954](https://github.com/HuskerMinion/techo5/issues/954), danke @gurrier):** Prueft
+  Home Assistants Voice Support eine Aktivierung, spielt der Ton erst, wenn sie akzeptiert
+  wurde, oder nach einer Sekunde ohne Antwort. Wird die Aktivierung abgelehnt, ertoent gar kein
+  Ton. Bei abgeschalteter Echo-Unterdrueckung beginnt der Ton bereits mit dem Start der
+  Spracherkennung und kann dadurch das erste Wort abschneiden.
+- **Telefonkonten hinter einem Session Border Controller einer PBX** (z. B. 3CX):
+  `phone_account` akzeptiert jetzt zusaetzlich `auth_id`, `outbound_proxy` und `transport`
+  ([techo5#1019](https://github.com/HuskerMinion/techo5/issues/1019), danke @DialupEcho).
+- **Gegensprechanlage zwischen TECHO5-Geraeten
+  ([techo5#948](https://github.com/HuskerMinion/techo5/issues/948), danke @gungun974):** Jedes
+  Geraet meldet dem anderen, wann es ein Aktivierungswort gehoert hat, sodass der Befehl in dem
+  Raum ankommt, in dem er tatsaechlich gesagt wurde.
+- **"Setup-Seite nur ueber VPN"** heisst der Schalter jetzt, da er neben Tailscale auch NetBird
+  abdeckt; Entitaets-ID und Einstellung bleiben unveraendert
+  ([techo5#1018](https://github.com/HuskerMinion/techo5/issues/1018), danke @tioan).
+- **Add-ons passen wieder auf den Echo Dot
+  ([techo5#1020](https://github.com/HuskerMinion/techo5/issues/1020), danke @gitze):** Die
+  Dots behalten dafuer 80 statt 160 MB frei.
+- **update-boot.py:** `--dry-run` und `--forget-previous` werden auf dem Echo Dot 2. Gen. jetzt
+  mit einer Fehlermeldung abgelehnt, statt stillschweigend ignoriert zu werden.
 
 ### v1.0.103 (14.12.2026)
 [Release dot-v1.0.103](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.103) und
