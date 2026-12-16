@@ -26,11 +26,11 @@ actions:
   - delay: "00:04:00"
   - repeat:
       for_each:
-        - { sel: select.wohnzimmer_aktivierungswort,   wort: "Okay Nabu" }
-        - { sel: select.wohnzimmer_aktivierungswort_2, wort: "Hey Jarvis" }
-        - { sel: select.dot_kueche_aktivierungswort,   wort: "Hey Jarvis" }
-        - { sel: select.dot_bad_aktivierungswort,      wort: "Hey Jarvis" }
-        - { sel: select.dot_bad_aktivierungswort_2,    wort: "Okay Nabu" }
+        - { sel: select.dot_wohnzimmer_aktivierungswort,   wort: "Okay Nabu" }
+        - { sel: select.dot_wohnzimmer_aktivierungswort_2, wort: "Hey Jarvis" }
+        - { sel: select.dot_kueche_aktivierungswort,       wort: "Hey Jarvis" }
+        - { sel: select.dot_bad_aktivierungswort,          wort: "Hey Jarvis" }
+        - { sel: select.dot_bad_aktivierungswort_2,        wort: "Okay Nabu" }
       sequence:
         - if: "{{ states(repeat.item.sel) not in [repeat.item.wort] }}"
           then:

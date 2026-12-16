@@ -1136,6 +1136,40 @@ Assistant zeigen danach „unavailable" – diese Entitäten können dort gelös
   Behoben seit v1.0.84 (Kapitel 7); auf älteren Ständen gilt der Workaround.
 - **Fehler melden:** In den GitHub-Issues des Projekts, mit Gerät, Schritt und Ausgabe.
 
+### Hinweise für den Betrieb mehrerer Dots (Stand v1.0.105)
+
+Praxis-Hinweise, keine offiziellen Aussagen des Projekts.
+
+- **Mehrere Dots auf einmal aktualisieren:** Die Update-Karten in HA lassen sich auch per Aktion
+  auslösen, für mehrere Dots gleichzeitig. Ein Update dauert wenige Minuten, danach sollten alle
+  Satelliten wieder `idle` sein:
+  ```yaml
+  action: update.install
+  target:
+    entity_id:
+      - update.dot_wohnzimmer_firmware
+      - update.dot_kueche_firmware
+  ```
+  Die Dots starten dabei neu – den Zeitpunkt entsprechend wählen.
+- **Nach Update oder Neustart das Mikrofon prüfen:** Ein stummes Mikrofon bleibt über Neustarts
+  stumm und fällt leicht nicht auf. Prüfen: `switch.<name>_microphone_microphone_mute` muss `off`
+  sein. Ein leerer Sensor „Zuletzt gehört“ ist ein guter Hinweis.
+- **Dot nur als Lautsprecher:** Wer einen Dot nur zum Abspielen nutzt, schaltet das Mikrofon
+  dauerhaft stumm (`switch.<name>_microphone_microphone_mute` auf `on`). Die Wiedergabe über
+  Music Assistant/Sendspin läuft weiter. Automationen, die das Mikrofon wieder einschalten,
+  dann abschalten.
+- **Kopfhörerbuchse:** Steht der Audioausgang auf *Automatic* und steckt etwas in der Buchse
+  (`binary_sensor.<name>_playback_headphones` = `on`), geht der Ton an die Buchse statt an den
+  Lautsprecher. Den eingebauten Lautsprecher erzwingt bei `select.<name>_playback_audio_output`
+  die Option *Internal speaker*.
+- **Ruhezeiten je Dot prüfen:** `select.<name>_playback_quiet_hours` wird pro Gerät eingestellt
+  und kann bei einzelnen Dots auf *Off* stehen.
+- **SSH nach der Fehlersuche wieder aus:** Der Schalter `switch.<name>_ssh` bleibt sonst an.
+  Danach prüfen, dass Port 22 zu ist. Die Schlüssel entfernt die Aktion
+  `esphome.<name>_ssh_keys` mit leerem `keys`.
+- **Hohe Last:** Steigt `sensor.<name>_load_average` nach längerer Laufzeit deutlich an, kann ein
+  Neustart helfen.
+
 ## 9. Quellen und Dank
 
 Diese Seite fasst die Arbeit anderer zusammen und ergänzt sie. Alles Wesentliche stammt von:
