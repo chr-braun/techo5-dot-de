@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.105** (15.12.2026), TECHO5-Daemon **v1.6.78**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.107** (17.12.2026), TECHO5-Daemon **v1.6.80**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.105)](#7-neue-funktionen-v1073-bis-v10105)
+7. [Neue Funktionen (v1.0.73 bis v1.0.107)](#7-neue-funktionen-v1073-bis-v10107)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,53 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.105)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.107)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 15.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 17.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.107 (17.12.2026)
+[Release dot-v1.0.107](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.107) und
+[Daemon v1.6.80](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.80):
+
+- **"Alexa (Amazon's engine)" aus einer Update-Datei:** Ein Dot, dessen Fire OS entfernt
+  wurde, kann die Amazon-Engine aus Amazons vollstaendiger Update-Datei fuer dasselbe Modell
+  uebernehmen, ausgewaehlt auf der Setup-Seite. Es wird dabei nichts mitgeliefert oder
+  heruntergeladen.
+- **Eigenes Aktivierungswort direkt ersetzen:** Schickt man ein erneut trainiertes Wort unter
+  derselben Phrase, wird dessen Modell ersetzt, auch waehrend der Dot gerade darauf hoert –
+  ueber die Setup-Seite oder per Skript ueber die Remote-API des Geraets.
+- **Mehr Zeit zum Hereinlassen ([techo5#1059](https://github.com/HuskerMinion/techo5/issues/1059),
+  danke @greenmoos3):** Nach "Ask to be let in" auf der Setup-Seite stehen jetzt drei statt
+  einer Minute zur Verfuegung, um die Aktionstaste zu druecken oder in Home Assistant zu
+  antworten.
+- **Fehler bei "Alexa (Amazon's engine)" auf dem Echo 2. Gen. behoben
+  ([techo5#866](https://github.com/HuskerMinion/techo5/issues/866), danke @TimHorgan):** Die
+  Engine wachte zuvor nur beim ersten "Alexa" nach dem Start auf, weil ihre aeltere Engine die
+  Endposition eines Worts falsch meldete und der Filter gegen doppelte Meldungen dem vertraute.
+  Jetzt wacht sie bei jedem "Alexa" zuverlaessig auf.
+- **Nachtuhr-Helligkeit einstellbar ([techo5#1037](https://github.com/HuskerMinion/techo5/issues/1037),
+  danke @gurrier):** Eine neue Einstellung von 1 bis 5 macht nur die Ziffern der Nachtuhr
+  dunkler oder heller, ohne den Bildschirm drumherum zu veraendern (3 entspricht dem bisherigen
+  Aussehen). Verfuegbar im Einstellungsmenue und in Home Assistant.
+- **WLAN-Verbindung wird bei Routerausfall wiederhergestellt
+  ([techo5#1040](https://github.com/HuskerMinion/techo5/issues/1040), danke @MallosWho):**
+  Antwortet der Router voruebergehend nicht mehr, wird die WLAN-Verbindung neu aufgebaut; bringt
+  das nichts, wird WLAN so neu gestartet wie beim Booten.
+- **WLAN-Einrichtung per Bluetooth jetzt auch unter Windows und Android
+  ([techo5-dot#122](https://github.com/HuskerMinion/techo5-dot/issues/122), danke @SkaFUU):**
+  Ein Browser auf diesen Systemen kann sich fuer die Einrichtung koppeln und sie abschliessen.
+  Die Kopplung ist nur waehrend des Einrichtungsfensters offen und wird danach entfernt.
+- **Home-Assistant-Aktivierungswortpruefung korrigiert
+  ([techo5#1043](https://github.com/HuskerMinion/techo5/issues/1043), danke @rabacen):** Das
+  Geraet fragt Home Assistant nur noch nach automatischer Verstaerkung ohne Geraeuschunterdrueckung
+  ab, da diese zuvor die Erkennungswerte echter Aktivierungsworte verschlechtert hat.
+- Weitere kleinere Korrekturen aus der Release-Pruefung; zusaetzliche Neuerungen dieser
+  Versionen betrafen vor allem Echo Dot 4./5. Gen., Echo Show und andere Geraete.
 
 ### v1.0.105 (15.12.2026)
 [Release dot-v1.0.105](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.105) und
