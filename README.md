@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.107** (17.12.2026), TECHO5-Daemon **v1.6.80**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.110** (18.12.2026), TECHO5-Daemon **v1.6.83**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.107)](#7-neue-funktionen-v1073-bis-v10107)
+7. [Neue Funktionen (v1.0.73 bis v1.0.110)](#7-neue-funktionen-v1073-bis-v10110)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,53 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.107)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.110)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 17.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 18.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.110 (18.12.2026)
+[Release dot-v1.0.110](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.110) und
+[Daemon v1.6.83](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.83):
+
+- **Andere Amazon-Aktivierungswoerter:** "Alexa (Amazon's engine)" kann jetzt auch die
+  weiteren Woerter aus Amazons eigener Engine nutzen, etwa "Computer", "Echo" oder "Amazon" –
+  je nachdem, welche die eigene Fire OS enthaelt. Beim Hochladen eines Fire-OS-Backups oder
+  einer Update-Datei zeigt die Setup-Seite die enthaltenen Woerter als Ankreuzliste, und nur
+  die angekreuzten werden neben Alexa uebernommen. Die Datei wird dabei vom Browser auf dem
+  eigenen Rechner gelesen statt vom Geraet ueber das Netzwerk, wodurch eine 1,4 GB grosse
+  Update-Datei nach rund 40 Sekunden statt rund 10 Minuten aufgelistet ist. An das Geraet wird
+  nur das geschickt, was es am Ende behaelt.
+- **Aktivierungswoerter von einem anderen Echo uebernehmen:** Ein Backup oder eine
+  Update-Datei von einem anderen Echo-Modell kann dessen Aktivierungswoerter zu den bereits
+  vorhandenen hinzufuegen; uebernommen werden nur die angekreuzten Woerter, nie die Engine
+  selbst. Zusaetzlich lassen sich die vorhandenen Amazon-Aktivierungswoerter eines Geraets als
+  Wortdatei fuer andere Geraete sichern.
+- **Nur-IPv6-WLAN ([techo5#1063](https://github.com/HuskerMinion/techo5/issues/1063),
+  danke @samphonic):** In einem WLAN ohne IPv4-Adresse bleibt ein Dot mit eigener
+  IPv6-Adresse jetzt verbunden, statt das WLAN jede Minute neu zu starten. Die IPv6-Adresse
+  bleibt von Start zu Start gleich und wird auf der Setup-Seite sowie im Einstellungsmenue
+  angezeigt, sodass sich damit auch ein nur per IPv6 erreichbares Home Assistant einrichten
+  laesst. Ein solches Netzwerk liefert noch keinen DNS-Server, Home Assistant muss daher ueber
+  seine Adresse statt ueber seinen Namen erreicht werden; die Uhr wird gestellt, sobald die
+  Verbindung zu Home Assistant steht. Der Dot 2 mit seinem 3.18-Kernel kann dies im Unterschied
+  zu anderen Modellen noch nicht.
+- **"Alexa (Amazon's engine)" am Groessenlimit behoben
+  ([techo5#866](https://github.com/HuskerMinion/techo5/issues/866), danke @mactron254):**
+  Passten die regionalen Varianten von Alexa nicht alle in das Groessenlimit, schlug das
+  Hochladen zuvor fehl. Jetzt werden die am wenigsten bevorzugten Varianten weggelassen, Alexa
+  in der Sprache des Bildschirms sowie alle angekreuzten Woerter bleiben erhalten.
+- **Einstellungsmenue: Nachtuhr-Ziffern wieder bedienbar
+  ([techo5#1037](https://github.com/HuskerMinion/techo5/issues/1037), danke @Mentai87):** Der
+  Eintrag fuer die Helligkeit der Nachtuhr-Ziffern oeffnete seine Auswahlliste nicht mehr beim
+  Antippen; das ist jetzt behoben.
+- **Weitere Modelle:** Dieses Firmware-Release bringt zudem Unterstuetzung fuer den Echo Pop
+  1. Gen. sowie Verbesserungen fuer Echo Dot 4./5. Gen. und den Echo Show 8 2. Gen., die den
+  Echo Dot 2. Gen. nicht betreffen.
 
 ### v1.0.107 (17.12.2026)
 [Release dot-v1.0.107](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.107) und
