@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.110** (18.12.2026), TECHO5-Daemon **v1.6.83**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.111** (19.12.2026), TECHO5-Daemon **v1.6.84**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.110)](#7-neue-funktionen-v1073-bis-v10110)
+7. [Neue Funktionen (v1.0.73 bis v1.0.111)](#7-neue-funktionen-v1073-bis-v10111)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,54 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.110)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.111)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 18.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 19.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.111 (19.12.2026)
+[Release dot-v1.0.111](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.111) und
+[Daemon v1.6.84](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.84):
+
+- **Eigenes Add-on installieren ([techo5#966](https://github.com/HuskerMinion/techo5/issues/966)):**
+  Die Setup-Seite zeigt im Add-ons-Bereich zu einer eingegebenen Adresse eines selbst
+  erstellten oder erhaltenen Add-ons an, was es verlangt, und installiert es erst nach
+  Bestaetigung, dass man ihm vertraut. Es laeuft nie als root, Home Assistant kann es weder
+  installieren noch aktualisieren, und es erhaelt eine eigene Zertifizierungsstelle.
+- **Geraetename im Router ([techo5#1010](https://github.com/HuskerMinion/techo5/issues/1010),
+  danke @meerkatzenwildschein):** Der Dot sendet seinen Namen jetzt als DHCP-Hostname, sodass
+  er in der Geraeteliste des Routers mit Namen statt nur mit IP-Adresse auftaucht.
+- **Dashboard-Text in Bildschirmsprache
+  ([techo5#1093](https://github.com/HuskerMinion/techo5/issues/1093), danke @matzZz):** Eine
+  Kachel zeigt den Zustand einer Entitaet, etwa bei Rolllaeden und Fenstern, jetzt in der
+  Sprache des Bildschirms an und nutzt dafuer die Uebersetzungen von Home Assistant selbst.
+- **Nachtuhr wandert ([techo5#1065](https://github.com/HuskerMinion/techo5/issues/1065), danke
+  @gurrier):** Die Uhrzeit auf der Nachtuhr verschiebt sich ueber die Nacht hinweg um wenige
+  Pixel, wie bei den Taguhren auch, um Einbrennen des Displays vorzubeugen.
+- **Sprachsteuerung:** Echtzeit- und Direktsprache erhalten das lokale Datum mit
+  UTC-Versatz ([techo5#1089](https://github.com/HuskerMinion/techo5/issues/1089)); eine
+  Home-Assistant-Aktion, die laenger als 10 Sekunden braucht, bricht die Antwort nicht mehr ab.
+- **Ultraschall-Praesenz ([techo5#129](https://github.com/HuskerMinion/techo5/issues/129),
+  danke @alekspere):** Der Verstaerker bleibt fuer den Praesenzton wach, Bewegung zaehlt nur,
+  wenn zwei Mikrofone sie erfassen, und es wird nichts gemessen, waehrend der Lautsprecher
+  etwas anderes abspielt. Insgesamt arbeitet die Praesenzerkennung dadurch stabiler und mit
+  weniger Fehlmeldungen.
+- **Amazons eigene Engine aus einer Update-Datei
+  ([techo5#866](https://github.com/HuskerMinion/techo5/issues/866),
+  [techo5#1066](https://github.com/HuskerMinion/techo5/issues/1066)):** Das Einlesen einer
+  Datei im Browser laeuft auch nach 20 Minuten weiter, solange noch gelesen wird, und
+  groessere Dateien werden jetzt akzeptiert.
+- **Testlauf zum Nachlesen ([techo5#113](https://github.com/HuskerMinion/techo5/issues/113)):**
+  Beim ersten Start einer neuen Version wird jeder Schritt in eine Protokolldatei auf dem
+  Geraet geschrieben (ohne Adressen darin); wird eine Version innerhalb von 10 Minuten nicht
+  fertig, startet das Geraet von selbst wieder mit der vorherigen Version.
+- **Musikbibliothek, Music Assistant und weitere kleinere Korrekturen** aus der
+  Release-Pruefung betreffen vor allem andere Geraete wie Echo Show, Echo Pop und die
+  Echo-Dot-Modelle 3 bis 5, nicht den Echo Dot 2. Generation.
 
 ### v1.0.110 (18.12.2026)
 [Release dot-v1.0.110](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.110) und
