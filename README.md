@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.111** (19.12.2026), TECHO5-Daemon **v1.6.84**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.112** (21.12.2026), TECHO5-Daemon **v1.6.85**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.111)](#7-neue-funktionen-v1073-bis-v10111)
+7. [Neue Funktionen (v1.0.73 bis v1.0.112)](#7-neue-funktionen-v1073-bis-v10112)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,38 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.111)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.112)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 19.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 21.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.112 (21.12.2026)
+[Release dot-v1.0.112](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.112) und
+[Daemon v1.6.85](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.85):
+
+- **Zeitserver aus dem eigenen Netzwerk ([techo5#1098](https://github.com/HuskerMinion/techo5/issues/1098),
+  [techo5#1099](https://github.com/HuskerMinion/techo5/issues/1099), danke @kquinsland01):** Ist auf der
+  Setup-Seite kein Zeitserver eingetragen, nutzt der Dot die NTP-Server, die der Router per DHCP anbietet.
+  Die Karte "Zeitserver" zeigt an, wann die Uhr zuletzt synchronisiert wurde.
+- **Wetter fuer Add-ons ([techo5#973](https://github.com/HuskerMinion/techo5/issues/973), danke
+  @caboosesw):** Ein Add-on, dem der Zugriff erlaubt wird, erhaelt die Vorhersage, die das Geraet
+  ohnehin anzeigt (aktuelle Lage, Tageshoechst- und -tiefstwert, Regenwahrscheinlichkeit und die
+  kommenden Stunden), aus Home Assistant oder der eigenen Vorhersage des Geraets.
+- **Nächstes Geraet in grossen Haeusern ([techo5#1090](https://github.com/HuskerMinion/techo5/issues/1090),
+  danke @robertregina59):** Ein Aktivierungswort wird jetzt mit bis zu 64 statt 16 anderen Geraeten
+  geteilt, sodass das Geraet antwortet, das es am besten gehoert hat.
+- **Update-Pruefung mit Fehlergrund ([techo5#1101](https://github.com/HuskerMinion/techo5/issues/1101)):**
+  Schlaegt die Pruefung auf ein Update fehl, nennt die Meldung jetzt den Grund, in jeder Sprache.
+- **Einrichtung per Bluetooth (Improv,
+  [techo5#1104](https://github.com/HuskerMinion/techo5/issues/1104), danke @tioan):** Funktioniert
+  jetzt auch mit Apps, die nur ein Scan-Ergebnis erwarten; die Adresse der Setup-Seite erscheint vor
+  dem Status "eingerichtet".
+- **Verschiedenes:** Kleinere Korrekturen aus der Veroeffentlichungs-Pruefung sowie weitere Verbesserungen,
+  die vor allem andere Geraete wie Echo Dot 4./5. Gen., Echo Show, Echo Pop und Echo Spot betreffen.
 
 ### v1.0.111 (19.12.2026)
 [Release dot-v1.0.111](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.111) und
