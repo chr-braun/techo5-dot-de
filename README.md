@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.112** (21.12.2026), TECHO5-Daemon **v1.6.85**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.113** (22.12.2026), TECHO5-Daemon **v1.6.86**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.112)](#7-neue-funktionen-v1073-bis-v10112)
+7. [Neue Funktionen (v1.0.73 bis v1.0.113)](#7-neue-funktionen-v1073-bis-v10113)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,46 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.112)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.113)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 21.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 22.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.113 (22.12.2026)
+[Release dot-v1.0.113](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.113) und
+[Daemon v1.6.86](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.86):
+
+- **Eigene Sprachantworten starten frueher ([techo5#1096](https://github.com/HuskerMinion/techo5/issues/1096),
+  danke @coo-ona):** Mit einem eigenen Text-zu-Sprache-Server beginnt die Antwort schon zu spielen,
+  waehrend der Rest noch erzeugt wird.
+- **Eigene Sounds fuer Add-ons ([techo5#962](https://github.com/HuskerMinion/techo5/issues/962), danke
+  @Noursme):** Eigene WAV-Dateien lassen sich auf der Karte des Add-ons auf der Setup-Seite hochladen
+  und wieder loeschen. Ein erlaubtes Add-on kann diese Sounds dann abspielen.
+- **"Antworten spielen auf" jetzt auch als Home-Assistant-Einstellung (danke @WOBIK497):** Eine
+  Automatisierung kann damit festlegen, wo Antworten ausgegeben werden.
+- **Lautstaerke nach einer Ansage korrigiert ([techo5#1121](https://github.com/HuskerMinion/techo5/issues/1121),
+  danke @udomichel):** Eine Ansage ueber Music Assistant senkt die Lautstaerke nicht mehr bei jeder
+  Wiederholung um eine Stufe.
+- **Zu kurz abgeschnittene Antworten behoben ([techo5#1116](https://github.com/HuskerMinion/techo5/issues/1116),
+  danke @coo-ona):** Nur noch das Stoppwort kuerzt die eigene Antwort des Geraets; andere Ursachen
+  tun dies nicht mehr.
+- **Praesenzerkennung gegen Luftbewegung ([techo5#1077](https://github.com/HuskerMinion/techo5/issues/1077),
+  danke @mactron254):** Die Erkennung ignoriert jetzt mehr Luftbewegung. Dies betrifft vor allem den
+  Echo Dot 4./5. Gen.; der Hersteller empfiehlt weiterhin Abstand zu Luefterquellen.
+- **Bluetooth-Lautsprechertasten ([techo5#1128](https://github.com/HuskerMinion/techo5/issues/1128),
+  danke @dr-nero):** Play/Pause und die Lautstaerketasten eines verbundenen Lautsprechers steuern das
+  Geraet. Getestet wurde dies bisher nicht am Dot selbst, sondern an anderen Geraeten.
+- **Updates warten auf den Wechsel des Kernels:** Ein Update schreibt nicht mehr gleichzeitig zum
+  laufenden System.
+- **Externe ASP-Helfer ([techo5#1130](https://github.com/HuskerMinion/techo5/issues/1130), danke
+  @deegabesz):** Sie koennen den Geraetezustand jetzt bei jedem Bild abfragen.
+- **Verschiedenes:** Kleinere Korrekturen aus der Veroeffentlichungs-Pruefung sowie weitere Neuerungen
+  und Fehlerbehebungen, die vor allem Echo 4. Gen., Echo Dot 4./5. Gen. mit beibehaltenem Fire OS,
+  Echo Show, Echo Pop und den Lenovo Smart Clock betreffen.
 
 ### v1.0.112 (21.12.2026)
 [Release dot-v1.0.112](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.112) und
