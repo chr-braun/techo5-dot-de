@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.113** (22.12.2026), TECHO5-Daemon **v1.6.86**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.114** (23.12.2026), TECHO5-Daemon **v1.6.87**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.113)](#7-neue-funktionen-v1073-bis-v10113)
+7. [Neue Funktionen (v1.0.73 bis v1.0.114)](#7-neue-funktionen-v1073-bis-v10114)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,67 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.113)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.114)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 22.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 23.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.114 (23.12.2026)
+[Release dot-v1.0.114](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.114) und
+[Daemon v1.6.87](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.87):
+
+- **Laufende Timer auf dem Dashboard ([techo5#1152](https://github.com/HuskerMinion/techo5/issues/1152),
+  danke @proletentoaster):** Name und Restzeit des naechsten Timers erscheinen als kleines Element unten
+  rechts. Ein Tipp darauf fuehrt zu Alarme & Timer.
+- **Durch lange Antworten zurueckwischen ([techo5#1181](https://github.com/HuskerMinion/techo5/issues/1181),
+  danke @Micha7719):** Auf dem klassischen Sprachbildschirm laesst sich nach Ende der Antwort durch die
+  Seiten wischen. Eine Anzeige zeigt die aktuelle Seite.
+- **Hauseigene Ansage startet frueher nach einer Frage ([techo5#970](https://github.com/HuskerMinion/techo5/issues/970),
+  danke @rabacen):** Die Aufnahme beginnt direkt nach Ende der Frage, ohne Ton, sodass die ersten Worte
+  nicht verloren gehen.
+- **Kalender fuer Add-ons ([techo5#1147](https://github.com/HuskerMinion/techo5/issues/1147), danke
+  @caboosesw):** Ein erlaubtes Add-on kann Titel und Zeiten der angezeigten Termine lesen. Welcher
+  Kalender, Ort und Beschreibung bleiben verborgen.
+- **Amazon-Aktivierungswoerter werden aufgelistet ([techo5#1162](https://github.com/HuskerMinion/techo5/issues/1162),
+  danke @BlackRapsbeere):** Die Setup-Seite zeigt auch Woerter, die aus der Datei eines anderen Echo
+  hinzugefuegt wurden.
+- **Add-ons koennen die Aktionstaste nutzen ([techo5#1143](https://github.com/HuskerMinion/techo5/issues/1143),
+  danke @rhd944dot1):** Nach Freigabe kann ein Add-on die Aktionstaste des Geraets auswerten.
+- **WLAN verbindet, bekommt aber keine Adresse ([techo5#1193](https://github.com/HuskerMinion/techo5/issues/1193),
+  danke @Flyerrrr):** Manche Router antworten nicht auf die bisherige Anfrage. Kommt keine Antwort,
+  wird nun die andere Methode versucht und gemerkt. Der erste Start kann dadurch etwas laenger dauern.
+- **Amazons Aktivierungswoerter ([techo5#1155](https://github.com/HuskerMinion/techo5/issues/1155), danke
+  @mnbf9rca; [techo5#866](https://github.com/HuskerMinion/techo5/issues/866), danke @chrisby4563 und
+  @k-a-r-g):** Der letzte Laut des Aktivierungswortes landet nicht mehr in der eigenen Anfrage. Eine zu
+  alte, nicht funktionsfaehige Variante wird abgeschaltet; **Problem mit Aktivierungswort** erklaert das
+  weitere Vorgehen. Eine aus einer Datei uebernommene Variante bleibt jetzt auch nach einem Neustart
+  erhalten.
+- **Aufgenommene Ansagen werden nicht mehr zu frueh abgeschnitten:** Die Aufnahme stoppte bisher nach
+  rund 2 Sekunden, weil das Geraet seinen eigenen Ton hoerte. Jetzt wird auf das erste Wort gewartet.
+- **Bluetooth-Lautsprecher mit einer Play-Taste ([techo5#1128](https://github.com/HuskerMinion/techo5/issues/1128),
+  danke @dr-nero):** Diese Taste kann die Wiedergabe jetzt auch pausieren.
+- **Philips-Hue-Lampen ([techo5#1131](https://github.com/HuskerMinion/techo5/issues/1131), danke
+  @dominik3459):** Das Koppeln ueber den Bluetooth-Proxy funktioniert.
+- **Direktsprache ([techo5#1148](https://github.com/HuskerMinion/techo5/issues/1148), danke @coo-ona):**
+  Das richtige Tonformat wird in mehr Faellen beibehalten.
+- **Alarme ([techo5#1165](https://github.com/HuskerMinion/techo5/issues/1165), danke @gitze):** Eine
+  gleichzeitige zweite Aenderung an der Weckart macht die erste nicht mehr rueckgaengig.
+- **"Ausschalten" auf der Setup-Seite ([techo5#1172](https://github.com/HuskerMinion/techo5/issues/1172),
+  danke @gitze):** Es schaltet einen Alarm nicht mehr versehentlich wieder ein.
+- **"Schlummern" ([techo5#1170](https://github.com/HuskerMinion/techo5/issues/1170), danke @drjjr2):**
+  Funktioniert weiterhin, wenn die Antwort laenger als 8 Sekunden braucht.
+- **"Sprachtext senden" auf Aus ([techo5#1161](https://github.com/HuskerMinion/techo5/issues/1161), danke
+  @gitze):** Haelt nun auch Werkzeug-Fragen und -Antworten sowie Namen von Timern, Alarmen und
+  Erinnerungen aus dem Protokoll.
+- **Zugangsdaten und Tokens in einer Medienadresse ([techo5#1180](https://github.com/HuskerMinion/techo5/issues/1180),
+  danke @gitze):** Bleiben aus dem Protokoll.
+- **Verschiedenes:** Kleinere Korrekturen aus der Veroeffentlichungs-Pruefung sowie weitere Neuerungen
+  und Fehlerbehebungen, die vor allem Echo Dot 3./4./5. Gen., Echo 4. Gen., Echo Show, Echo Pop und den
+  Lenovo Smart Clock betreffen.
 
 ### v1.0.113 (22.12.2026)
 [Release dot-v1.0.113](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.113) und
