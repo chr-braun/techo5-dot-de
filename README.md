@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.114** (23.12.2026), TECHO5-Daemon **v1.6.87**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.116** (25.12.2026), TECHO5-Daemon **v1.6.88**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.114)](#7-neue-funktionen-v1073-bis-v10114)
+7. [Neue Funktionen (v1.0.73 bis v1.0.116)](#7-neue-funktionen-v1073-bis-v10116)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,64 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.114)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.116)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 23.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 25.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.116 (25.12.2026)
+[Release dot-v1.0.116](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.116) und
+[Daemon v1.6.88](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.88):
+
+- **WLAN-Zugangsdaten von einem anderen TECHO5-Geraet uebernehmen:** Bei der Installation kann mit
+  `--wifi-from <Adresse>` das WLAN eines anderen Geraets kopiert werden, ohne das Passwort erneut
+  einzugeben. Das Quellgeraet muss SSH aktiviert haben und den eigenen SSH-Schluessel kennen.
+- **Kleinere Updates:** Das TECHO5-Programm ist auf dem Echo Dot 3. Generation und 5. Generation rund
+  2 MB kleiner. Der Helfer fuer Amazons Aktivierungswoerter ist auf jedem Dot, der ihn nutzt, ebenfalls
+  rund 2 MB kleiner.
+- **Updates ohne Internet (techo5-spot#22, danke @tilas711):** Ein Geraet kann aus einem Ordner im
+  eigenen Netzwerk aktualisiert werden, ohne eine Verbindung nach aussen.
+
+Fuer den Echo Dot 2. Generation ohne eigenen Punkt: Linux 6.18 fuer den Dot 4, mehr unterstuetzte
+Flash-Chips und eine kleinere Update-Groesse fuer den Dot 3 (2019) betreffen andere Hardware.
+
+### v1.0.115 (25.12.2026)
+[Release dot-v1.0.115](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.115) und
+[Daemon v1.6.88](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.88):
+
+- **Sprachbefehle und laengeres Zuhoeren fuer Add-ons ([techo5#1191](https://github.com/HuskerMinion/techo5/issues/1191),
+  [techo5#1182](https://github.com/HuskerMinion/techo5/issues/1182), danke @Micha7719):** Ein erlaubtes
+  Add-on kann dem Assistenten eigene Befehle geben oder nach einer Antwort weiter zuhoeren, sodass es
+  ohne erneutes Aktivierungswort weitergeht.
+- **Die Stummschalt-Taste** spielt ihren Ton direkt beim Druecken und nur noch einmal ([techo5#1189](https://github.com/HuskerMinion/techo5/issues/1189),
+  danke @louis-lau).
+- **Timer nach einem Stromausfall ([techo5#1235](https://github.com/HuskerMinion/techo5/issues/1235),
+  danke @ksuvar):** Ein Timer, der nach dem Ausfall wiederkam, konnte stumm auf null laufen. Er klingelt
+  jetzt wieder.
+- **Kopplungsmodus:** Er endet jetzt auch, wenn der Dot gerade einen Lautsprecher in der Naehe testet und
+  ein Telefon sich koppelt ([techo5-dot#163](https://github.com/HuskerMinion/techo5-dot/issues/163), danke
+  @pat-ricochet).
+- **Snapcast:** Der Dot unterbricht die Musik nicht mehr fuer die WLAN-Reparatur ([techo5#1230](https://github.com/HuskerMinion/techo5/issues/1230),
+  danke @gr33nh07n). Ein Stream, den der Lautsprecher nicht abspielen kann, wird abgelehnt, auch mitten
+  im Lied ([techo5#1207](https://github.com/HuskerMinion/techo5/issues/1207), danke @gitze).
+- **Zu leise Antworten:** Woerter in einer Antwort, die wie "Stopp" klingen, machen sie nicht mehr leiser
+  ([techo5#1219](https://github.com/HuskerMinion/techo5/issues/1219), danke @JDFS404).
+- **Direct Voice:** Antworten behalten ihre volle Lautstaerke ([techo5#1213](https://github.com/HuskerMinion/techo5/issues/1213),
+  danke @coo-ona).
+- **Lieder mit grossem Cover** in der MP3-Datei spielen jetzt ab ([techo5#1214](https://github.com/HuskerMinion/techo5/issues/1214),
+  danke @ksuvar).
+- **Alexa als Aktivierungswort** meldet, wenn Amazons Engine noch nicht eingerichtet ist ([techo5#1221](https://github.com/HuskerMinion/techo5/issues/1221),
+  danke @gitze).
+- **Geraet umbenennen:** Ein Stromausfall direkt danach kann den Dot nicht mehr ohne Namen zuruecklassen
+  ([techo5#1203](https://github.com/HuskerMinion/techo5/issues/1203), danke @gitze).
+
+Fuer den Echo Dot 2. Generation ebenfalls enthalten, aber andere Hardware betreffend: kleinere Updates
+fuer den Dot 4/5, eine Option zum Entfernen von Fire-OS-Sprachansagen auf dem Dot 4/5 sowie ein WLAN-Fix
+fuer den Echo 2. Generation.
 
 ### v1.0.114 (23.12.2026)
 [Release dot-v1.0.114](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.114) und
