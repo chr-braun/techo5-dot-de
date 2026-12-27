@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.116** (25.12.2026), TECHO5-Daemon **v1.6.88**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.117** (27.12.2026), TECHO5-Daemon **v1.6.89**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.116)](#7-neue-funktionen-v1073-bis-v10116)
+7. [Neue Funktionen (v1.0.73 bis v1.0.117)](#7-neue-funktionen-v1073-bis-v10117)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,48 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.116)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.117)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 25.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 27.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.117 (27.12.2026)
+[Release dot-v1.0.117](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.117) und
+[Daemon v1.6.89](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.89):
+
+- **"Stop" wird deutlich besser erkannt ([techo5#1261](https://github.com/HuskerMinion/techo5/issues/1261)):**
+  Waehrend das Geraet spricht oder Musik abspielt, reagiert es zuverlaessiger auf "Stop". Gelegentlich
+  kann es dabei versehentlich stoppen; in dem Fall hilft ein hoeherer Wert bei **Stop-Wort-Schwelle**.
+- **Einstellungen bleiben beim Installieren offen:** Waehrend ein Add-on oder das Geraet selbst etwas
+  installiert, schliesst sich die Einstellungsseite nicht mehr alle paar Sekunden von selbst.
+- **Eigener Schalter je Add-on in Home Assistant ([techo5#1262](https://github.com/HuskerMinion/techo5/issues/1262)):**
+  Jedes Add-on bekommt einen eigenen Schalter in Home Assistant.
+- **Reactor, ein neuer Aufwach-Effekt fuer den Lichtring ([techo5#1260](https://github.com/HuskerMinion/techo5/issues/1260)):**
+  Der Effekt durchlaeuft den Ring einmal vollstaendig, waehrend das Geraet aufwacht.
+- **Musik blieb nach einem Neustart manchmal stumm:** Das trat auf, wenn Musik startete, bevor die Uhr
+  gestellt war. Musik spielt jetzt wieder zuverlaessig ab.
+- **Spotify:** Nach einer Antwort des Geraets konnte ein Song zunaechst als lautes Rauschen beginnen.
+  Rueckmeldungen dazu bitte in [techo5#120](https://github.com/HuskerMinion/techo5/issues/120).
+- **Musik laeuft nach einer Ansage weiter:** Wenn Home Assistant oder openHAB einen Stopp fuer die Ansage
+  sendet, wird jetzt auch die Musik korrekt fortgesetzt ([techo5#120](https://github.com/HuskerMinion/techo5/issues/120)).
+- **Music Assistant** findet das Geraet wieder, nachdem der Sendspin-Schalter aus- und wieder eingeschaltet wurde.
+- **Realtime Voice:** Zischen bei jedem "s"-Laut ist behoben ([techo5#1271](https://github.com/HuskerMinion/techo5/issues/1271)).
+- **Add-ons:** Starten funktioniert jetzt auch, waehrend ein Add-on noch beendet wird
+  ([techo5#1251](https://github.com/HuskerMinion/techo5/issues/1251)).
+- **Installationsprogramme** versuchen es erneut, wenn ein Downloadserver ausgelastet ist oder die
+  Verbindung abbricht, und melden es, wenn ein Geraet keine Netzwerkadresse hat.
+- **Deutsch:** Die Schaltflaeche zum Ueberspringen des Sonnenaufgangs und ihre Meldungen sind korrigiert
+  ([techo5#1265](https://github.com/HuskerMinion/techo5/issues/1265)).
+- **Kleinere Updates:** Nicht genutzte Werkzeuge wurden entfernt, `apk` ist nicht mehr vorhanden.
+- **Weitere kleine Korrekturen** aus der Durchsicht vor der Veroeffentlichung.
+
+Fuer den Echo Dot 2. Generation ohne eigenen Punkt: Neuerungen beim Echo 4. Gen. (Bluetooth,
+Klinkenbuchse, Zigbee/Thread-Funk), beim Echo Pop, beim Echo Dot 3., 4. und 5. Gen. sowie beim
+Echo Show 5 betreffen andere Hardware.
 
 ### v1.0.116 (25.12.2026)
 [Release dot-v1.0.116](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.116) und
