@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.117** (27.12.2026), TECHO5-Daemon **v1.6.89**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.118** (28.12.2026), TECHO5-Daemon **v1.6.90**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.117)](#7-neue-funktionen-v1073-bis-v10117)
+7. [Neue Funktionen (v1.0.73 bis v1.0.118)](#7-neue-funktionen-v1073-bis-v10118)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,33 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.117)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.118)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 27.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 28.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.118 (28.12.2026)
+[Release dot-v1.0.118](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.118) und
+[Daemon v1.6.90](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.90):
+
+- **Echo 2. Gen.: Bluetooth-Proxy für Home Assistant** – optional, standardmäßig aus
+  ([TECHO5 #1274](https://github.com/HuskerMinion/techo5/issues/1274)).
+- **Bass, Höhen und Lautsprecher-EQ** jetzt im Reiter „Sound“ der Setup-Seite
+  ([TECHO5 #1247](https://github.com/HuskerMinion/techo5/issues/1247)).
+- **Fix: Erste Anfrage nach Stummschaltung wieder laut genug** – konnte HA viel zu leise
+  erreichen ([#182](https://github.com/HuskerMinion/techo5-dot/issues/182)).
+- **Fix: Tap kurz nach einer Antwort** startet wieder zuverlässig das Zuhören
+  ([TECHO5 #1242](https://github.com/HuskerMinion/techo5/issues/1242)).
+- **Fix: Wecker bei Zeitumstellung** klingeln am nächsten Tag wieder korrekt
+  ([TECHO5 #1306](https://github.com/HuskerMinion/techo5/issues/1306)).
+- **Fix: Nachtlautstärke gilt jetzt auch für DLNA-Apps** während der Ruhezeiten
+  ([TECHO5 #1307](https://github.com/HuskerMinion/techo5/issues/1307)).
+- **Fix: Bluetooth-Proxy** – iBeacon kommt nach einer Verbindung zurück
+  ([TECHO5 #1273](https://github.com/HuskerMinion/techo5/issues/1273)).
 
 ### v1.0.117 (27.12.2026)
 [Release dot-v1.0.117](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.117) und
