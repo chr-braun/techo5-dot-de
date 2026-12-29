@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.118** (28.12.2026), TECHO5-Daemon **v1.6.90**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.119** (29.12.2026), TECHO5-Daemon **v1.6.91**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.118)](#7-neue-funktionen-v1073-bis-v10118)
+7. [Neue Funktionen (v1.0.73 bis v1.0.119)](#7-neue-funktionen-v1073-bis-v10119)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,53 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.118)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.119)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 28.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 29.12.2026). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.119 (29.12.2026)
+[Release dot-v1.0.119](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.119) und
+[Daemon v1.6.91](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.91):
+
+- **Live-Sprache fuer Add-ons ([techo5#1276](https://github.com/HuskerMinion/techo5/issues/1276)):** Ein Add-on kann jetzt
+  ein Live-Sprachgespraech fuehren. Das Aktivierungswort wird auf der Add-on-Karte vergeben, das Add-on
+  fragt vorher nach und sagt, wohin der Ton geht. Kein Add-on im Katalog nutzt das bisher, und
+  Hineinsprechen in eine laufende Antwort ist nicht auf allen Geraeten geprueft.
+- **Amazon-Aktivierungswoerter importieren ([techo5dot#127](https://github.com/HuskerMinion/techo5-dot/issues/127)):**
+  Der Import listet jetzt alle Woerter einer Datei samt Sprachen auf und akzeptiert auch die
+  Modell-Datei, die echo-dot-assist speichert. Er braucht dabei weniger freien Speicher.
+- **Fix: Erste Anfrage nach Stummschaltung wieder laut genug** – konnte Home Assistant viel zu leise
+  erreichen ([techo5dot#182](https://github.com/HuskerMinion/techo5-dot/issues/182)).
+- **Fix: Tap kurz nach einer Antwort** startet wieder zuverlaessig das Zuhoeren
+  ([techo5#1242](https://github.com/HuskerMinion/techo5/issues/1242)).
+- **Fix: Wecker bei Zeitumstellung** klingeln am naechsten Tag wieder korrekt
+  ([techo5#1306](https://github.com/HuskerMinion/techo5/issues/1306)).
+- **Fix: Nachtlautstaerke gilt jetzt auch fuer DLNA-Apps** waehrend der Ruhezeiten
+  ([techo5#1307](https://github.com/HuskerMinion/techo5/issues/1307)).
+- **Fix: Realtime-Sprache findet benannte Geraete wieder ueber den Namen**
+  ([techo5#1250](https://github.com/HuskerMinion/techo5/issues/1250)); lehnt der Anbieter das
+  gewaehlte Modell ab, antwortet stattdessen dessen eigenes Modell
+  ([techo5#1284](https://github.com/HuskerMinion/techo5/issues/1284)).
+- **Fix: Netzwerkfreigaben** kommen von selbst zurueck, nachdem die Freigabe kurz nicht erreichbar war
+  ([techo5#1268](https://github.com/HuskerMinion/techo5/issues/1268)).
+- **Fix: Log waechst nicht mehr unbegrenzt** auf Geraeten, die monatelang laufen
+  ([techo5#1343](https://github.com/HuskerMinion/techo5/issues/1343)).
+- **Fix: Chat-Modelle, die eine Temperatur-Einstellung ablehnen,** antworten jetzt wieder
+  ([techo5#1342](https://github.com/HuskerMinion/techo5/issues/1342)).
+- **Fix: Snapcast spielt einen 24-Bit-PCM-Stream** als Musik statt als Rauschen
+  ([techo5#1352](https://github.com/HuskerMinion/techo5/issues/1352)).
+- **Fix: Installer unter Windows** bleiben nicht mehr mit „certificate has expired“ stehen
+  ([techo5dot#215](https://github.com/HuskerMinion/techo5-dot/issues/215)).
+- **Fix: Zuruecksetzen fuer eine andere Person** loescht jetzt auch den aelteren Teil des Logs.
+- **SSH ist sicherer** durch ein Sicherheits-Update des SSH-Programms, bleibt aber standardmaessig
+  aus, bis es aktiviert wird.
+- Weitere Geraete wie Echo Show, Echo Pop oder Echo Dot 3./4./5. Gen. erhalten mit diesem Release
+  ebenfalls Neuerungen und Fehlerbehebungen, siehe die Release-Notizen.
 
 ### v1.0.118 (28.12.2026)
 [Release dot-v1.0.118](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.118) und
