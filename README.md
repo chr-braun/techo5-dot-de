@@ -3,7 +3,7 @@ Inoffizielle deutsche Anleitung: vom originalen **Echo Dot 2. Generation (2016, 
 **Home-Assistant-Sprachassistenten** mit [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) –
 ohne Amazon-Cloud, ohne Alexa.
 
-> **Stand:** TECHO5 Dot **v1.0.121** (31.12.2026), TECHO5-Daemon **v1.6.93**, Home Assistant 2026.12,
+> **Stand:** TECHO5 Dot **v1.0.122** (01.01.2027), TECHO5-Daemon **v1.6.94**, Home Assistant 2026.12,
 > ESPHome 2026.5. Diese Seite ist seit v1.0.73 auch im englischen Dot-README verlinkt (techo5#637).
 > TECHO5 ändert sich fast wöchentlich. Maßgeblich ist immer die
 > [englische Anleitung](https://github.com/HuskerMinion/techo5/blob/main/docs/getting-started.md);
@@ -25,7 +25,7 @@ ohne Amazon-Cloud, ohne Alexa.
 4. [In Home Assistant einrichten (Deutsch!)](#4-in-home-assistant-einrichten-deutsch)
 5. [Mikrofone](#5-mikrofone)
 6. [Bekanntes Problem: Wake Word nach HA-Neustart oder Firmware-Update](#6-bekanntes-problem-wake-word-nach-ha-neustart-oder-firmware-update)
-7. [Neue Funktionen (v1.0.73 bis v1.0.121)](#7-neue-funktionen-v1073-bis-v10121)
+7. [Neue Funktionen (v1.0.73 bis v1.0.122)](#7-neue-funktionen-v1073-bis-v10122)
 8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
 9. [Quellen und Dank](#9-quellen-und-dank)
 
@@ -256,14 +256,52 @@ HA-Start, ob die Wörter stimmen, und setzt sie ggf. zurück:
 > Die Automation im Repo ist für eine deutsche Oberfläche eingerichtet und muss
 > an die eigenen Gerätenamen angepasst werden.
 
-## 7. Neue Funktionen (v1.0.73 bis v1.0.121)
+## 7. Neue Funktionen (v1.0.73 bis v1.0.122)
 
 TECHO5 Dot erscheint fast täglich in neuen Versionen. Hier steht, was seit v1.0.73 für den
-Echo Dot 2. Gen. dazugekommen ist (Stand 31.12.2026). Vollständig und verbindlich sind die
+Echo Dot 2. Gen. dazugekommen ist (Stand 01.01.2027). Vollständig und verbindlich sind die
 [Release-Notizen auf GitHub](https://github.com/HuskerMinion/techo5-dot/releases) (Englisch).
 
 > **Update einspielen:** In Home Assistant über die Update-Karte des Dots (Auto-Update ist
 > standardmäßig aus). Danach kurz prüfen, ob beide Aktivierungswörter noch gesetzt sind.
+
+### v1.0.122 (01.01.2027)
+[Release dot-v1.0.122](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.122) und
+[Daemon v1.6.94](https://github.com/HuskerMinion/techo5/releases/tag/v1.6.94):
+
+- **Eigener Klingelton ([techo5#1460](https://github.com/HuskerMinion/techo5/issues/1460)):** Auf der
+  Einrichtungsseite laesst sich eine eigene Aufnahme hochladen, die dann als Klingelton abgespielt wird.
+- **Gemeinsame Anweisungen fuer alle Geraete ([techo5#1469](https://github.com/HuskerMinion/techo5/issues/1469)):**
+  Der Text unter "Was der Assistent wissen sollte" kann jetzt zwischen den eigenen TECHO5-Geraeten
+  verknuepft oder kopiert werden, statt ihn fuer jedes Geraet einzeln zu pflegen.
+- **Fix: "Alexa, wie spaet ist es" in einem Atemzug ([techo5#1472](https://github.com/HuskerMinion/techo5/issues/1472)):**
+  Das erste Wort geht nicht mehr verloren, wenn Home Assistant auf das Aktivierungswort wartet.
+- **Fix: Das erste Wort einer Anfrage** geht seltener verloren, wenn Home Assistant das
+  Aktivierungswort bestaetigt ([techo5#1444](https://github.com/HuskerMinion/techo5/issues/1444)).
+- **Fix: Das Aktivierungswort waehrend einer Antwort** wird jetzt erkannt, ein im selben Atemzug
+  gesprochener Befehl wird gehoert, und der Leuchtring bleibt an
+  ([techo5#1462](https://github.com/HuskerMinion/techo5/issues/1462)).
+- **Fix: Antworten auf einem anderen TECHO5-Lautsprecher** sind jetzt genauso laut wie dessen
+  eigene Antworten. Dafuer muessen beide Geraete auf dieser Version sein
+  ([techo5#1481](https://github.com/HuskerMinion/techo5/issues/1481)).
+- **Fix: Antworten beginnen schneller.** Die Stille vor dem ersten Wort wird nicht mehr
+  mit abgespielt ([techo5#1447](https://github.com/HuskerMinion/techo5/issues/1447)).
+- **Fix: Die Erkennung des naechstgelegenen Geraets** unterscheidet Geraete in einem ruhigen
+  Raum jetzt besser ([techo5#1415](https://github.com/HuskerMinion/techo5/issues/1415)). Alle
+  eigenen Geraete sollten zusammen aktualisiert werden, da ein aktualisiertes Geraet sonst ein
+  nicht aktualisiertes, naeheres Geraet uebertoenen kann. Wer die Einstellung
+  **Confirm below nearest-device score** nutzt, muss den Wert moeglicherweise erhoehen, da die
+  Punktwerte jetzt hoeher ausfallen.
+- **Fix: Der Bluetooth-Proxy** zaehlt eine Verbindung ohne Ergebnis jetzt als fehlgeschlagen,
+  sodass Home Assistant einen anderen Proxy verwendet
+  ([techo5#1470](https://github.com/HuskerMinion/techo5/issues/1470)).
+- **Fix: Weniger Prozessorlast** bei der Aktivierungswort-Erkennung und ein schnellerer
+  FLAC-Dekoder fuer die Musikwiedergabe
+  ([techo5#1456](https://github.com/HuskerMinion/techo5/issues/1456),
+  [techo5#1458](https://github.com/HuskerMinion/techo5/issues/1458),
+  [techo5#1459](https://github.com/HuskerMinion/techo5/issues/1459)).
+- Weitere Aenderungen in diesem Release betreffen vor allem Echo Pop, Echo Plus 2. Gen.,
+  Echo Dot 3./4./5. Gen. und Echo 4. Gen.
 
 ### v1.0.121 (31.12.2026)
 [Release dot-v1.0.121](https://github.com/HuskerMinion/techo5-dot/releases/tag/dot-v1.0.121) und
